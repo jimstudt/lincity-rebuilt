@@ -2,7 +2,7 @@ import Foundation
 
 /// The Classic release is a small, uncompressed ustar archive produced by the tile converter.
 nonisolated enum ClassicTileArchive {
-    static let downloadURL = URL(string: "https://jim.studt.net/Classic.tar")!
+    static let downloadURL = URL(string: "https://github.com/jimstudt/lincity-rebuilt/releases/download/original-lincity-1.12.0/Classic.tar")!
     private static let maximumSize = 8 * 1024 * 1024
     private static let blockSize = 512
 
