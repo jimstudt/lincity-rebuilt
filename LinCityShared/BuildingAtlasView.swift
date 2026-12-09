@@ -316,3 +316,13 @@ private struct BuildingAtlasDetail: View {
         .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 10))
     }
 }
+
+struct ContactSupportButton: View {
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        Button("Contact Support…", systemImage: "questionmark.bubble") {
+            openURL(URL(string: "https://lincity-rebuilt.lunarware.com/support/")!)
+        }
+    }
+}

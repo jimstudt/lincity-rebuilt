@@ -22,6 +22,7 @@ The left column starts with Inspect and the square X for Bulldoze. Tap a buildin
 | Build a line | Select Power Line or Park, then drag horizontally or vertically. A diagonal drag follows the longer axis. Review the preview and confirm. |
 | Play and review | The glass capsule shows date, treasury and population. Hold Event Log to read up to four entries. For longer logs, tap to open the scrollable panel and close it with the circled X. New messages appear beside the button for three seconds or until tapped. |
 | Manage cities | Open the ellipsis beside Help for saving, opening, starting a city or fitting the map. |
+| Hardware keyboard | The arrow keys pan and 0 fits the city. I selects Inspect, B selects Bulldoze, and Space pauses or resumes. Period (.) returns to Terrain. See Keyboard shortcuts in Help for the layer keys. |
 
 ## Running the Mac app
 
@@ -30,7 +31,8 @@ Choose the shared **LinCity** scheme and **My Mac** in Xcode. Press ⌘R. The ga
 | Mac action | Control |
 |---|---|
 | Play or pause | Space, or the bottom pane. Choose a speed there. |
-| Pan and zoom | Scroll or drag in Inspect. Pinch around the pointer or use the zoom buttons. ⌘0 fits the city. |
+| Pan and zoom | Scroll, drag in Inspect, or use the arrow keys when the map has keyboard focus. Pinch around the pointer or use the zoom controls in the View menu. Home and ⌘0 fit the whole city. |
+| Overlays and mini-map | Choose a layer in View → Overlay. Period (.) returns to Terrain, H shows Housing Occupancy, and ⌘M toggles the mini-map. |
 | Inspect and build | Click the Inspect arrow above the building search field or press I. Hold the mouse button on a tile to inspect it. Release to close the panel. A quick click opens trade settings or launch confirmation where available. Drag a building from the sidebar to place it once. Leaving the game window cancels the drag immediately, even if the pointer re-enters before release. Releasing a building drag returns to Inspect whether placement succeeds or fails. For tracks, roads, rail, power lines and parks, confirm or cancel the route to return to Inspect. Click a building in the sidebar to select it for repeated placement. The translucent sprite snaps to the map with its top-left cell under the pointer. Cyan marks a legal footprint and red marks a blocked one. Dropping outside the map or on a blocked site costs nothing. Dragging with another building selected pans the map. |
 | Duplicate a building | Option-click an existing building, then click a destination. You can also hold Option and drag directly from the building. Transport copies use the same confirmation as sidebar drops. |
 | Transport | Drag a route. The longer axis runs first. A clear route commits on release. A blocked route waits for confirmation, a replacement drag or cancellation. |
@@ -57,7 +59,7 @@ Add bundled artwork to [DefaultTiles](../LinCityShared/DefaultTiles). The [tile-
 
 Draw replacement tiles from overhead. Use rooflines and footprints to show building shape. A narrow strip of wall can help show the height of apartment blocks and towers. Give later civic buildings more of the tile, with smaller lawns and compact paved approaches.
 
-Both apps ship with the bundled `DefaultTiles` folder. Use **Tile Set** in the iPad ellipsis menu or the Mac **City** menu to change artwork. Place **Development** overrides in [DevelopmentTiles](../LinCityShared/DevelopmentTiles). Missing overrides use the corresponding PNG in `DefaultTiles`.
+Both apps ship with the bundled `DefaultTiles` folder. Use **Tile Set** in the iPad ellipsis menu or the Mac **City** menu to change artwork. The **Development** choice is available in Debug builds. Place its overrides in [DevelopmentTiles](../LinCityShared/DevelopmentTiles). Missing overrides use the corresponding PNG in `DefaultTiles`.
 
 Choose **Classic** to download the original artwork on first use. The app validates the full tile set before installing it in Application Support. Installed Classic tiles work offline. The app remembers the selected tile set on the device and switches to Default if it cannot load or install the selected set.
 

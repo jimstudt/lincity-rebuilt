@@ -1,3 +1,4 @@
+import AppKit
 import CitySimulation
 import CityStorage
 import SwiftUI
@@ -10,14 +11,15 @@ import SwiftUI
         Window("LinCity Rebuilt", id: "city") {
             GameWindow(game: game)
                 .frame(minWidth: 1000, minHeight: 640)
+                .windowDismissBehavior(.disabled)
         }
         .defaultSize(width: 1380, height: 860)
         .commands {
             CommandGroup(replacing: .newItem) {
                 Group {
-                    Button("New City…") { game.present(.new) }.keyboardShortcut("n")
-                    Button("Saved Cities…") { game.present(.library) }.keyboardShortcut("o")
-                    Button("Save City…") { game.present(.save) }.keyboardShortcut("s")
+                    Button("New City…") { presentCityDialog(.new) }.keyboardShortcut("n")
+                    Button("Saved Cities…") { presentCityDialog(.library) }.keyboardShortcut("o")
+                    Button("Save City…") { presentCityDialog(.save) }.keyboardShortcut("s")
                 }.disabled(game.showsGuidedTour)
             }
             CommandGroup(replacing: .appSettings) {}
@@ -25,7 +27,17 @@ import SwiftUI
                 Group {
                     Button("LinCity Rebuilt Help") { game.openHelp(.topic(.welcome), using: openWindow) }.keyboardShortcut("/")
                     Button("Building Atlas") { game.openHelp(.building(.residenceLL), using: openWindow) }
+                    Divider()
+                    ContactSupportButton()
                 }.disabled(game.showsGuidedTour)
+            }
+            CommandGroup(after: .toolbar) {
+                MapViewCommands(game: game)
+            }
+            CommandGroup(replacing: .windowSize) {
+                // Command-M belongs to View → Mini-map. Keep both window actions available.
+                Button("Minimize") { NSApp.keyWindow?.performMiniaturize(nil) }
+                Button("Zoom") { NSApp.keyWindow?.performZoom(nil) }
             }
             CommandMenu("City") {
                 Group {
@@ -33,9 +45,6 @@ import SwiftUI
                     Button("Bulldoze") { game.choose(.demolish) }.keyboardShortcut("b", modifiers: [])
                     Button("City Report") { openWindow(id: "city-report") }.keyboardShortcut("r")
                     Divider()
-                    Button("Zoom In") { game.camera.zoom(1.25) }.keyboardShortcut("+")
-                    Button("Zoom Out") { game.camera.zoom(0.8) }.keyboardShortcut("-")
-                    Button("Fit City") { game.camera.zoom(0) }.keyboardShortcut("0")
                     Menu("Tile Set") { TileSetPicker(game: game) }
                     #if DEBUG
                     Divider()
@@ -44,7 +53,7 @@ import SwiftUI
                         .disabled(game.city.nextTestingTechnology == nil)
                     Button("Reset Guided Tour (Testing)") { game.resetGuidedTourPreference() }
                     #endif
-                }.disabled(game.showsGuidedTour || game.dialog != nil || !game.announcements.isEmpty)
+                }.disabled(!game.acceptsMapKeys)
             }
         }
         Window("City Report", id: "city-report") {
@@ -60,6 +69,42 @@ import SwiftUI
         }
         .defaultSize(width: 930, height: 640)
         .restorationBehavior(.disabled)
+    }
+
+    private func presentCityDialog(_ dialog: Dialog) {
+        // Bring the single city window forward, including when it's minimized.
+        openWindow(id: "city")
+        game.present(dialog)
+    }
+}
+
+private struct MapViewCommands: View {
+    let game: Game
+
+    var body: some View {
+        Group {
+            Button("Zoom In") { game.camera.zoom(1.25) }.keyboardShortcut("+")
+            Button("Zoom Out") { game.camera.zoom(0.8) }.keyboardShortcut("-")
+            Button("Fit City") { game.camera.zoom(0) }.keyboardShortcut("0")
+            Divider()
+            Menu("Overlay") {
+                ForEach(Layer.allCases, id: \.self) { layer in
+                    Toggle(layer.rawValue, isOn: Binding(
+                        get: { game.layer == layer },
+                        set: { _ in game.selectMapOverlay(layer) }
+                    ))
+                    .keyboardShortcut(layer.keyboardKey, modifiers: [])
+                }
+            }
+            Toggle("Mini-map", isOn: Binding(
+                get: { game.right && game.overviewExpanded },
+                set: { visible in
+                    if visible { game.right = true }
+                    game.overviewExpanded = visible
+                }
+            )).keyboardShortcut("m")
+        }
+        .disabled(!game.acceptsMapKeys)
     }
 }
 
@@ -163,17 +208,22 @@ struct GameWindow: View {
         .toolbar {
             ToolbarItem(placement: .navigation) {
                 Button("Construction", systemImage: "sidebar.left") { game.left.toggle() }
+                    .help(game.left ? "Hide construction tools" : "Show construction tools")
                     .keyboardShortcut("l", modifiers: [.command, .option])
             }
             ToolbarItem(placement: .principal) {
                 CityStatus(city: game.city, showsUnhousedWarning: game.showsUnhousedWarning)
                     .labelStyle(.titleAndIcon)
                     .padding(.horizontal, 14)
+                    .help("City date, treasury, population, and warnings")
             }
             ToolbarItemGroup {
                 Button("Saved Cities", systemImage: "folder") { game.present(.library) }
+                    .help("Open Saved Cities")
                 Button("Save City", systemImage: "square.and.arrow.down") { game.present(.save) }
+                    .help("Save the current city")
                 Button("Inspector", systemImage: "sidebar.right") { game.right.toggle() }
+                    .help(game.right ? "Hide the inspector" : "Show the inspector")
                     .keyboardShortcut("r", modifiers: [.command, .option])
                 Button {
                     game.openHelp(.topic(.welcome), using: openWindow)
@@ -412,7 +462,8 @@ struct Playback: View {
                     clock.isPaused ? "Resume" : "Pause",
                     systemImage: clock.isPaused ? "play.fill" : "pause.fill"
                 ) { game.togglePause() }
-                .keyboardShortcut(.space, modifiers: []).disabled(game.showsGuidedTour || game.city.routePreview != nil)
+                .keyboardShortcut(.space, modifiers: [])
+                .disabled(!game.acceptsMapKeys || game.city.routePreview != nil)
                 Picker("Speed", selection: Binding(get: { clock.speed }, set: game.speed)) {
                     ForEach(SimulationClock.Speed.allCases, id: \.self) { speed in
                         Text(clock.speedMultiplierLabel(for: speed)).tag(speed)

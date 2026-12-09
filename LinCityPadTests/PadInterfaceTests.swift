@@ -238,6 +238,57 @@ nonisolated final class PadInterfaceTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Removal · 1,000"].waitForExistence(timeout: 4))
     }
 
+    @MainActor func testHardwareKeyboardControls() {
+        continueAfterFailure = false
+        let app = launchCity()
+        let map = app.otherElements["cityMap"]
+        XCTAssertTrue(map.waitForExistence(timeout: 12))
+        let layers = app.buttons["panel.Layers"]
+        let legend = app.descendants(matching: .any)["layer.legend"]
+        let resume = app.buttons["Resume"]
+
+        app.typeKey("h", modifierFlags: [])
+        XCTAssertEqual(layers.value as? String, "Housing Occupancy")
+        XCTAssertTrue(legend.exists)
+        app.typeKey(".", modifierFlags: [])
+        XCTAssertEqual(layers.value as? String, "Terrain")
+        XCTAssertFalse(legend.exists)
+        XCTAssertTrue(resume.exists)
+
+        app.typeKey("b", modifierFlags: [])
+        XCTAssertTrue(app.buttons["tools.Bulldoze"].isSelected)
+        app.typeKey("i", modifierFlags: [])
+        XCTAssertTrue(app.buttons["tools.Inspect"].isSelected)
+        app.typeKey(XCUIKeyboardKey.space.rawValue, modifierFlags: [])
+        XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout: 4))
+        app.typeKey(XCUIKeyboardKey.space.rawValue, modifierFlags: [])
+        XCTAssertTrue(resume.waitForExistence(timeout: 4))
+
+        let before = map.value as? String
+        app.typeKey(XCUIKeyboardKey.rightArrow.rawValue, modifierFlags: [])
+        XCTAssertNotEqual(map.value as? String, before)
+        app.typeKey("0", modifierFlags: [])
+        XCTAssertNotEqual(map.value as? String, before)
+        XCTAssertFalse((map.value as? String ?? "").hasSuffix("zoom 100%"))
+
+        app.buttons["toolbar.help"].tap()
+        let title = app.staticTexts["atlas.page.title"]
+        XCTAssertTrue(title.waitForExistence(timeout: 5))
+        let keyboard = app.buttons["help.link.keyboard"]
+        for _ in 0..<5 {
+            if keyboard.isHittable { break }
+            app.scrollViews["help.article"].swipeUp()
+        }
+        XCTAssertTrue(keyboard.isHittable)
+        keyboard.tap()
+        XCTAssertEqual(title.label, "Keyboard shortcuts")
+        app.buttons["Close Help"].tap()
+        XCTAssertTrue(title.waitForNonExistence(timeout: 5))
+
+        app.typeKey("h", modifierFlags: [])
+        XCTAssertEqual(layers.value as? String, "Housing Occupancy")
+    }
+
     @MainActor func testHelpNavigation() {
         continueAfterFailure = false
         let app = launchCity()
@@ -759,7 +810,7 @@ extension PadInterfaceTests {
 }
 
 extension PadInterfaceTests {
-    @MainActor func testDevelopmentTileSetMenu() {
+    @MainActor func testTileSetMenu() {
         continueAfterFailure = false
         let app = launchCity()
         let menu = app.buttons["City menu"]
@@ -772,17 +823,25 @@ extension PadInterfaceTests {
 
         openTileSets()
         XCTAssertTrue(app.buttons["Default"].exists)
+        #if DEBUG
         app.buttons["Development"].tap()
         XCTAssertTrue(app.otherElements["cityMap"].exists)
         openTileSets()
         XCTAssertTrue(app.buttons["Development"].isSelected)
+        #else
+        XCTAssertFalse(app.buttons["Development"].exists)
+        #endif
         app.buttons["Classic"].tap()
         let download = app.buttons["classicTiles.download"]
         XCTAssertTrue(download.waitForExistence(timeout: 4))
         app.buttons["gameSheet.dismiss"].tap()
         XCTAssertTrue(download.waitForNonExistence(timeout: 4))
         openTileSets()
+        #if DEBUG
         XCTAssertTrue(app.buttons["Development"].isSelected)
+        #else
+        XCTAssertTrue(app.buttons["Default"].isSelected)
+        #endif
         app.buttons["Default"].tap()
     }
 }

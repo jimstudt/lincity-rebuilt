@@ -83,7 +83,7 @@ struct OverviewMap: NSViewRepresentable {
     func makeNSView(context: Context) -> MapSurface { MapSurface(game: game, overview: true) }
     func updateNSView(_ view: MapSurface, context: Context) {
         _ = (game.session, game.camera, game.layer, game.transitResource, game.tileSetChoice)
-        view.needsDisplay = true
+        view.requestRedraw()
     }
 }
 

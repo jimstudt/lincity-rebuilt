@@ -87,7 +87,9 @@ struct PNGTileSet: TileSet {
 
 enum TileSetChoice: String, CaseIterable {
     case defaultTiles = "Default"
+    #if DEBUG
     case development = "Development"
+    #endif
     case classic = "Classic"
 }
 
@@ -98,17 +100,21 @@ enum Tiles {
         guard let resourceURL else { throw TileSetError.missingBundledSet }
         return try PNGTileSet(directory: resourceURL.appending(path: "DefaultTiles", directoryHint: .isDirectory))
     }
+    #if DEBUG
     private static let developmentTiles: Result<any TileSet, Error> = Result {
         guard let resourceURL else { throw TileSetError.missingBundledSet }
         return try PNGTileSet(
             directory: resourceURL.appending(path: "DevelopmentTiles", directoryHint: .isDirectory),
             fallbackDirectory: resourceURL.appending(path: "DefaultTiles", directoryHint: .isDirectory))
     }
+    #endif
 
     static func forChoice(_ choice: TileSetChoice) -> Result<any TileSet, Error> {
         switch choice {
         case .defaultTiles: defaultTiles
+        #if DEBUG
         case .development: developmentTiles
+        #endif
         case .classic: classic.map { .success($0) } ?? .failure(ClassicTileArchive.Failure.notInstalled)
         }
     }

@@ -21,7 +21,7 @@ enum HelpPage: Hashable {
     }
 
     static let sections: [Section] = [
-        Section("Introduction", [.welcome, .village, .construction, .inspection]),
+        Section("Introduction", [.welcome, .village, .construction, .inspection, .keyboard]),
         Section("City life", [.population, .services, .fire, .pollution, .economy, .finance, .technology]),
         Section("Networks", [.transport, .localTrade, .marketTrade, .freight, .crossings, .power, .wires, .survey]),
         Section("Materials and labor", [.food, .jobs, .coal, .ore, .steel, .goods, .waste]),
@@ -58,6 +58,7 @@ enum HelpTopic: String, CaseIterable {
     case village = "Your first village"
     case construction = "Building and bulldozing"
     case inspection = "Reading the map"
+    case keyboard = "Keyboard shortcuts"
     case population = "Population and housing"
     case services = "Service coverage"
     case fire = "Fire and recovery"
@@ -121,6 +122,12 @@ enum HelpTopic: String, CaseIterable {
                 ("Read the stock", "Inventory shows stock alongside capacity. A full output store can stop a workshop just as surely as an empty input store. Check the activity bar for the last completed period. Farms report a year, most other sites a month."),
                 ("Check the neighborhood", "Hold on a market or service building to see its reach. Red highlights identify potential customers. Use the coverage layers to check which squares actually receive a service."),
                 ("Follow a shortage", "Choose Transit Capacity and a resource. Gray is empty, green is below three quarters, amber is nearly full and red is full. Trace the route back from the building that is waiting."))
+        case .keyboard:
+            Article("Use these keys on Mac or with a hardware keyboard on iPad. Use the map shortcuts while playing. On Mac, click the map to return keyboard focus to it after using the building search.",
+                ("Move around", "Use the arrow keys to pan. To fit the whole city on-screen, press Home on Mac or 0 on iPad."),
+                ("Tools and playback", "I selects Inspect. B selects Bulldoze. Space pauses or resumes the city."),
+                ("Map overlays", Self.overlayShortcuts),
+                ("Mac menus", "View → Overlay lists the layer keys. ⌘+ and ⌘− zoom, ⌘0 fits the city, and ⌘M toggles the mini-map. ⌘N opens New City, ⌘O opens Saved Cities, and ⌘S saves the city."))
         case .population:
             Article("Residents move between homes and the unhoused population. They need no passenger route to move in. A growing city can have empty homes and unhoused people at the same time.",
                 ("Find room", "Use Housing Occupancy to locate green homes with room, amber homes at their crowding threshold and red overcrowded homes. Inspect a home for food, employment, power and services. An attractive home fills more readily."),
@@ -275,6 +282,14 @@ enum HelpTopic: String, CaseIterable {
         }
     }
 
+    private static var overlayShortcuts: String {
+        let layers = Layer.allCases.map { layer in
+            let key = layer == .normal ? "Period (.)" : String(layer.keyboardKey.character).uppercased()
+            return "\(key) · \(layer.rawValue)"
+        }
+        return layers.joined(separator: "\n") + "\nSurvey coal before selecting the Coal overlay."
+    }
+
     private static var classicTileInstructions: String {
         #if os(iOS)
         "Open Tile Set in the ellipsis menu and choose Classic to download the original LinCity 1.12.0 tiles. Once downloaded, they work offline."
@@ -297,7 +312,7 @@ extension HelpPage {
     var related: [HelpPage] {
         switch self {
         case .topic(.welcome):
-            [.topic(.village), .topic(.inspection), .topic(.sustainability), .topic(.evacuation),
+            [.topic(.village), .topic(.inspection), .topic(.keyboard), .topic(.sustainability), .topic(.evacuation),
              .building(.residenceLL), .topic(.aboutRebuild), .topic(.deviations), .topic(.credits), .topic(.licensing)]
         case .topic(.aboutRebuild):
             [.topic(.deviations), .topic(.credits), .topic(.licensing)]
@@ -314,7 +329,9 @@ extension HelpPage {
         case .topic(.construction):
             [.topic(.transport), .building(.water), .building(.monument), .building(.landfill)]
         case .topic(.inspection):
-            [.topic(.services), .topic(.transport), .building(.market), .topic(.pollution)]
+            [.topic(.keyboard), .topic(.services), .topic(.transport), .building(.market), .topic(.pollution)]
+        case .topic(.keyboard):
+            [.topic(.inspection), .topic(.construction)]
         case .topic(.population):
             [.building(.residenceLL), .topic(.jobs), .topic(.food), .topic(.pollution), .topic(.services)]
         case .topic(.services):

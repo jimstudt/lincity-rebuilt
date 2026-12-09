@@ -144,6 +144,8 @@ private struct CityHeader: View {
                     game.resetGuidedTourPreference()
                 }
                 #endif
+                Divider()
+                ContactSupportButton()
             } label: {
                 Label("City menu", systemImage: "ellipsis").labelStyle(.iconOnly)
                     .foregroundStyle(.white)

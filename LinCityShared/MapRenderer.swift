@@ -18,13 +18,17 @@ enum MapRenderError: LocalizedError {
 /// overwrites memory still being read by the GPU.
 final class MapRenderer {
     static let shared = Result { try MapRenderer(tiles: Tiles.defaultTiles.get()) }
+    #if DEBUG
     private static let development = Result { try MapRenderer(tiles: Tiles.forChoice(.development).get()) }
+    #endif
     static var classic: MapRenderer?
 
     static func forTileSet(_ choice: TileSetChoice) -> Result<MapRenderer, Error> {
         switch choice {
         case .defaultTiles: shared
+        #if DEBUG
         case .development: development
+        #endif
         case .classic: classic.map(Result.success) ?? .failure(ClassicTileArchive.Failure.notInstalled)
         }
     }
@@ -97,6 +101,9 @@ class MapSurface: MTKView {
     let game: Game
     let overview: Bool
     private(set) var submittedFrames: UInt64 = 0
+    #if os(macOS)
+        private var redrawPending = false
+    #endif
 
     init(game: Game, overview: Bool) {
         self.game = game
@@ -105,12 +112,54 @@ class MapSurface: MTKView {
         super.init(frame: .zero, device: (try? selected.get())?.device)
         colorPixelFormat = .bgra8Unorm
         isPaused = true
-        enableSetNeedsDisplay = true
+        #if os(iOS)
+            enableSetNeedsDisplay = true
+        #endif
         if case .failure(let error) = selected { showFailure(error) }
     }
 
     @available(*, unavailable)
     required init(coder: NSCoder) { fatalError("Create map views with a game.") }
+
+    #if os(macOS)
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            let notifications = NotificationCenter.default
+            notifications.removeObserver(self, name: NSWindow.didChangeOcclusionStateNotification, object: nil)
+            if let window {
+                notifications.addObserver(self, selector: #selector(windowVisibilityChanged(_:)),
+                                          name: NSWindow.didChangeOcclusionStateNotification, object: window)
+            }
+            requestRedraw()
+        }
+
+        override func setFrameSize(_ newSize: NSSize) {
+            super.setFrameSize(newSize)
+            requestRedraw()
+        }
+
+        override func viewDidChangeBackingProperties() {
+            super.viewDidChangeBackingProperties()
+            requestRedraw()
+        }
+
+        @objc private func windowVisibilityChanged(_ notification: Notification) {
+            requestRedraw()
+        }
+
+        func requestRedraw() {
+            guard window != nil, !redrawPending else { return }
+            redrawPending = true
+            // AppKit invalidations can be dropped after a SwiftUI window closes and reopens.
+            // Coalesce updates and draw explicitly once SwiftUI has finished laying out the view.
+            DispatchQueue.main.async { [weak self] in
+                guard let self else { return }
+                redrawPending = false
+                guard window?.occlusionState.contains(.visible) == true else { return }
+                draw()
+            }
+        }
+    #endif
 
     override func draw(_ dirtyRect: CGRect) {
         guard bounds.width > 0, bounds.height > 0, let drawable = currentDrawable,

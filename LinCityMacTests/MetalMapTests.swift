@@ -480,6 +480,7 @@ extension MetalMapTests {
 }
 
 extension MetalMapTests {
+    #if DEBUG
     @Test("The bundled Development tile set falls back and can render after switching")
     func developmentTileSet() throws {
         let directory = try #require(Bundle.main.url(forResource: "DevelopmentTiles", withExtension: nil))
@@ -506,6 +507,20 @@ extension MetalMapTests {
         game.chooseTileSet(.defaultTiles)
         #expect(game.tileSetChoice == .defaultTiles)
     }
+    #else
+    @Test("Release uses Default when a Debug tile set was previously selected")
+    func developmentTileSet() throws {
+        let domain = "LinCity.TileSetTests.\(UUID().uuidString)"
+        let preferences = try #require(UserDefaults(suiteName: domain))
+        defer { preferences.removePersistentDomain(forName: domain) }
+        preferences.set("Development", forKey: "TileSetChoice")
+
+        let game = Game(seed: 17)
+        game.restoreTileSetPreference(from: preferences)
+        #expect(game.tileSetChoice == .defaultTiles)
+        #expect(TileSetChoice.allCases == [.defaultTiles, .classic])
+    }
+    #endif
 }
 
 extension MetalMapTests {

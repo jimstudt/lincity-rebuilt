@@ -9,6 +9,7 @@ struct TouchMap: UIViewRepresentable {
     func updateUIView(_ view: TouchSurface, context: Context) {
         _ = (game.session, game.camera, game.layer, game.inspection?.point, game.tool, game.hover, game.demolitionPreview, game.tileSetChoice)
         _ = game.transitResource
+        view.updateKeyboardFocus(enabled: game.acceptsMapKeys)
         view.setNeedsDisplay()
     }
 }
@@ -20,6 +21,7 @@ final class TouchSurface: MapSurface, UIGestureRecognizerDelegate {
     private var pinch: Camera.Pinch?
     private var dragTool: Tool?
     private var trackpadPinch: Camera.Pinch?
+    private var keyboardEnabled = false
 
     init(game: Game, placement: PadPlacement) {
         self.placement = placement
@@ -49,6 +51,64 @@ final class TouchSurface: MapSurface, UIGestureRecognizerDelegate {
             tap.cancelsTouchesInView = false
             addGestureRecognizer(tap)
         }
+    }
+
+    override var canBecomeFirstResponder: Bool { true }
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        updateKeyboardFocus(enabled: game.acceptsMapKeys)
+    }
+
+    func updateKeyboardFocus(enabled: Bool) {
+        let shouldRespond = enabled && window != nil
+        guard keyboardEnabled != shouldRespond else { return }
+        keyboardEnabled = shouldRespond
+        if shouldRespond {
+            DispatchQueue.main.async { [weak self] in
+                guard let self, keyboardEnabled, window != nil else { return }
+                becomeFirstResponder()
+            }
+        } else if isFirstResponder {
+            resignFirstResponder()
+        }
+    }
+
+    override var keyCommands: [UIKeyCommand]? {
+        guard game.acceptsMapKeys else { return nil }
+        let overlays = Layer.allCases.map { keyboardCommand(String($0.keyboardKey.character), title: $0.rawValue) }
+        let navigation = MapNavigationKey.allCases.map { keyboardCommand($0.iPadInput, title: $0.title) }
+        return overlays + navigation + [
+            keyboardCommand("i", title: "Inspect"),
+            keyboardCommand("b", title: "Bulldoze"),
+            keyboardCommand(" ", title: "Play or pause"),
+            keyboardCommand("0", title: "Fit City")
+        ]
+    }
+
+    private func keyboardCommand(_ input: String, title: String) -> UIKeyCommand {
+        let command = UIKeyCommand(input: input, modifierFlags: [], action: #selector(handleMapKey(_:)))
+        command.discoverabilityTitle = title
+        command.wantsPriorityOverSystemBehavior = true
+        command.allowsAutomaticMirroring = false
+        return command
+    }
+
+    @objc private func handleMapKey(_ command: UIKeyCommand) {
+        guard game.acceptsMapKeys, let input = command.input else { return }
+        let navigation = input == "0" ? .home : MapNavigationKey.allCases.first(where: { $0.iPadInput == input })
+        if let navigation {
+            navigate(using: navigation)
+        } else if let key = input.first {
+            _ = game.handleMapCharacter(key)
+        }
+    }
+
+    private func navigate(using navigation: MapNavigationKey) {
+        reset()
+        placement.cancel(game)
+        game.clearPreview()
+        navigation.apply(to: &game.camera)
     }
 
     // Trackpad gestures arrive without touch points. Direct touches still use
@@ -223,6 +283,18 @@ final class TouchSurface: MapSurface, UIGestureRecognizerDelegate {
         previous = nil
         pinch = nil
         dragTool = nil
+    }
+}
+
+private extension MapNavigationKey {
+    var iPadInput: String {
+        switch self {
+        case .left: UIKeyCommand.inputLeftArrow
+        case .right: UIKeyCommand.inputRightArrow
+        case .up: UIKeyCommand.inputUpArrow
+        case .down: UIKeyCommand.inputDownArrow
+        case .home: UIKeyCommand.inputHome
+        }
     }
 }
 

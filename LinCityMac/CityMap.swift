@@ -15,7 +15,7 @@ struct CityMap: NSViewRepresentable {
         _ = game.transitResource
         dropArea.mapView = view
         view.dropArea = dropArea
-        view.needsDisplay = true
+        view.requestRedraw()
     }
 }
 
@@ -36,6 +36,11 @@ final class MapView: MapSurface {
     init(game: Game) {
         super.init(game: game, overview: false)
         setAccessibilityLabel("City map")
+    }
+
+    override func viewDidMoveToWindow() {
+        super.viewDidMoveToWindow()
+        window?.initialFirstResponder = self
     }
 
     override func setFrameSize(_ newSize: NSSize) {
@@ -210,6 +215,27 @@ final class MapView: MapSurface {
         if start != nil { game.cancelRoute() }
         resetPointer()
         game.hover = nil
+    }
+
+    override func keyDown(with event: NSEvent) {
+        guard game.acceptsMapKeys,
+            event.modifierFlags.intersection([.command, .control, .option, .shift]).isEmpty,
+            let character = event.charactersIgnoringModifiers?.first
+        else { return super.keyDown(with: event) }
+
+        let navigation: MapNavigationKey
+        switch character.utf16.first.map(Int.init) {
+        case NSLeftArrowFunctionKey: navigation = .left
+        case NSRightArrowFunctionKey: navigation = .right
+        case NSUpArrowFunctionKey: navigation = .up
+        case NSDownArrowFunctionKey: navigation = .down
+        case NSHomeFunctionKey: navigation = .home
+        default:
+            if !game.handleMapCharacter(character) { super.keyDown(with: event) }
+            return
+        }
+        navigate()
+        navigation.apply(to: &game.camera)
     }
 
     override func scrollWheel(with event: NSEvent) {
