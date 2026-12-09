@@ -6,6 +6,7 @@ public struct Simulation: Codable, Equatable, Sendable {
     private static let randomFireTechnology = 22_001
     private static let shantyTechnology = 110_001
 
+    #if DEBUG
     private static let testingTechnologyThresholds = Set(
         BuildingKind.allCases.map { $0.rules.unlock * 1_000 } + [
             Technology.passiveResearchLimit + 1,
@@ -13,6 +14,7 @@ public struct Simulation: Codable, Equatable, Sendable {
             BuildingKind.monumentResearchTechnologyLimit, BuildingKind.modernWindmillTechnology,
             Sustainability.minimumTechnology, Technology.fullScale,
         ]).sorted()
+    #endif
 
     public var clock: SimulationClock
     public private(set) var day = 0
@@ -61,6 +63,7 @@ public struct Simulation: Codable, Equatable, Sendable {
             })
     }
 
+    #if DEBUG
     public var nextTestingTechnology: Int? {
         Self.testingTechnologyThresholds.first { $0 > technology.level }
     }
@@ -71,6 +74,7 @@ public struct Simulation: Codable, Equatable, Sendable {
         technology.addResearch(next - technology.level)
         return next
     }
+    #endif
 
     /// Advances all complete days owed by the clock, retaining fractional progress.
     public mutating func advance(by elapsed: Duration) {

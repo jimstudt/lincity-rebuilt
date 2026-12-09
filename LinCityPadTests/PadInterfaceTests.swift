@@ -167,12 +167,11 @@ nonisolated final class PadInterfaceTests: XCTestCase {
         XCTAssertFalse(app.buttons["Survey Coal"].isEnabled)
     }
 
-    @MainActor func testTransitCapacityAndTestingCredits() {
+    @MainActor func testTransitCapacityResourcePicker() {
         continueAfterFailure = false
         let app = launchCity()
         let layers = app.buttons["panel.Layers"]
         XCTAssertTrue(layers.waitForExistence(timeout: 12))
-        let initial = app.staticTexts["-100"].exists ? -100 : 0
         layers.tap()
         let capacity = app.buttons["Transit Capacity"]
         if !capacity.isHittable { app.scrollViews.firstMatch.swipeUp() }
@@ -183,7 +182,16 @@ nonisolated final class PadInterfaceTests: XCTestCase {
         app.buttons["Waste"].tap()
         XCTAssertEqual(resource.value as? String, "Waste")
         app.buttons["Close legend"].tap()
-        app.buttons["City menu"].tap()
+    }
+
+    #if DEBUG
+    @MainActor func testTestingCredits() {
+        continueAfterFailure = false
+        let app = launchCity()
+        let menu = app.buttons["City menu"]
+        XCTAssertTrue(menu.waitForExistence(timeout: 12))
+        let initial = app.staticTexts["-100"].exists ? -100 : 0
+        menu.tap()
         app.buttons["Add 1,000,000 Credits (Testing)"].tap()
         XCTAssertTrue(app.staticTexts[(initial + 1_000_000).formatted()].waitForExistence(timeout: 3))
     }
@@ -205,6 +213,7 @@ nonisolated final class PadInterfaceTests: XCTestCase {
         community.tap()
         XCTAssertTrue(app.buttons["build.school"].isEnabled)
     }
+    #endif
 
     @MainActor func testDragBulldoze() {
         continueAfterFailure = false

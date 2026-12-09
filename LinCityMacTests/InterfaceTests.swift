@@ -27,6 +27,7 @@ import Testing
         #expect(reopened.city.clock.isManuallyPaused)
     }
 
+    #if DEBUG
     @Test("Testing technology updates the normal notices and autosave")
     func testingTechnology() {
         let file = URL.temporaryDirectory.appending(path: UUID().uuidString)
@@ -47,19 +48,29 @@ import Testing
         #expect(restored.city.clock.isManuallyPaused)
     }
 
-    @Test("Test credits and the transit resource survive autosave")
-    func testingCredits() throws {
+    @Test("Test credits survive autosave")
+    func testingCredits() {
         let file = URL.temporaryDirectory.appending(path: UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: file) }
         let game = Game(seed: 17, resumeURL: file)
         let balance = game.city.treasury
-        game.show(.transitCapacity)
-        game.transitResource = .waste
         game.addTestingCredits()
         #expect(game.city.treasury == balance + 1_000_000)
         #expect(game.hasProgress)
         let restored = Game(resumeURL: file)
         #expect(restored.city.treasury == balance + 1_000_000)
+    }
+    #endif
+
+    @Test("The transit capacity layer and resource survive autosave")
+    func transitCapacityAutosave() {
+        let file = URL.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: file) }
+        let game = Game(seed: 17, resumeURL: file)
+        game.show(.transitCapacity)
+        game.transitResource = .waste
+        game.autosave()
+        let restored = Game(resumeURL: file)
         #expect(restored.layer == .transitCapacity && restored.transitResource == .waste)
     }
 

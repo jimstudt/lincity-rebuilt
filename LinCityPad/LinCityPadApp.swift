@@ -135,11 +135,11 @@ private struct CityHeader: View {
                     game.camera.zoom(0)
                 }
                 Menu("Tile Set", systemImage: "square.grid.2x2") { TileSetPicker(game: game) }
+                #if DEBUG
                 Divider()
                 Button("Add 1,000,000 Credits (Testing)", systemImage: "banknote") { game.addTestingCredits() }
                 Button("Unlock Next Tech Level (Testing)", systemImage: "lock.open") { game.unlockNextTestingTechnology() }
                     .disabled(game.city.nextTestingTechnology == nil)
-                #if DEBUG
                 Button("Reset Guided Tour (Testing)", systemImage: "arrow.counterclockwise") {
                     game.resetGuidedTourPreference()
                 }

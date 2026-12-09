@@ -285,6 +285,7 @@ struct Notice: Identifiable, Codable {
         if log.count > 250 { log.removeFirst() }
     }
 
+    #if DEBUG
     func addTestingCredits() {
         city.addTestingCredits()
         note("Added 1,000,000 testing credits.")
@@ -299,6 +300,7 @@ struct Notice: Identifiable, Codable {
         reportTechnologyChanges(previousTools: tools, previousPeak: peak)
         autosave()
     }
+    #endif
 
     @concurrent
     static func advance(_ snapshot: Simulation, by elapsed: Duration) async -> Simulation {

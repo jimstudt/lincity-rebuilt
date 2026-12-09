@@ -37,11 +37,11 @@ import SwiftUI
                     Button("Zoom Out") { game.camera.zoom(0.8) }.keyboardShortcut("-")
                     Button("Fit City") { game.camera.zoom(0) }.keyboardShortcut("0")
                     Menu("Tile Set") { TileSetPicker(game: game) }
+                    #if DEBUG
                     Divider()
                     Button("Add 1,000,000 Credits (Testing)") { game.addTestingCredits() }
                     Button("Unlock Next Tech Level (Testing)") { game.unlockNextTestingTechnology() }
                         .disabled(game.city.nextTestingTechnology == nil)
-                    #if DEBUG
                     Button("Reset Guided Tour (Testing)") { game.resetGuidedTourPreference() }
                     #endif
                 }.disabled(game.showsGuidedTour || game.dialog != nil || !game.announcements.isEmpty)

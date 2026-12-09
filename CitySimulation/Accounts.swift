@@ -65,9 +65,11 @@ public struct AnnualReport: Codable, Equatable, Sendable {
 }
 
 extension Simulation {
+    #if DEBUG
     public mutating func addTestingCredits() {
         treasury += 1_000_000
     }
+    #endif
 
     mutating func closeYear() {
         let report = AnnualReport(

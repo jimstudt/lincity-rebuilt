@@ -4,6 +4,7 @@ import Testing
 @testable import CitySimulation
 
 struct SimulationTests {
+    #if DEBUG
     @Test("Testing technology advances through distinct milestones without stepping the city")
     func testingTechnology() {
         var city = Simulation(seed: 17)
@@ -21,6 +22,7 @@ struct SimulationTests {
         #expect(city == finished && city.day == 0)
         #expect(city.availableTools == Set(BuildingKind.allCases))
     }
+    #endif
 
     @Test("D08 · A paused snapshot resumes one millisecond before month close")
     func exactContinuation() throws {

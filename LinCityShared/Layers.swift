@@ -35,12 +35,12 @@ enum Layer: String, CaseIterable, Codable {
         case .jobs: "Red <−20   ·   Amber −20…9   ·   Green ≥10"
         case .hunger: "Red <20 days   ·   Amber 20–99   ·   Green healthy"
         case .housing:
-            "Green: room  ·  Amber: at threshold  ·  Red: overcrowded\nZoom in for service markers. Bright: present  ·  Gray: missing  ·  Amber: unknown\nF food  J jobs  P power  G goods  H health  C cricket  S fire safety"
+            "Green: room  ·  Amber: at threshold  ·  Red: overcrowded\nZoom in for service markers. Green: present  ·  Gray: missing  ·  Amber: unknown\nF food  J jobs  P power  G goods  H health  C cricket  S fire safety"
         case .power:
             "Green industrial   ·   Amber local   ·   Red unavailable\nCosts 1 unit per grid per active day."
         case .fire, .health, .cricket: "Green covered   ·   Red unserved"
         case .coal: "Gray none   ·   Amber 1–4,999   ·   Green ≥5,000"
-        case .transitCapacity: "Gray empty   ·   Green <75%   ·   Amber ≥75%   ·   Red full"
+        case .transitCapacity: "Gray empty   ·   Green below 75%   ·   Amber 75% to below full   ·   Red full"
         }
     }
 
