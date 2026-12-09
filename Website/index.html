@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LinCity Rebuilt | A city simulation for Mac and iPad</title>
+  <meta name="description" content="Jim Studt’s remake of the classic LinCity keeps the original game rules and brings a modern interface to Mac and iPad.">
+  <meta name="theme-color" content="#f8f5eb">
+  <meta property="og:title" content="LinCity Rebuilt">
+  <meta property="og:description" content="The original LinCity game rules with a modern interface for Mac and iPad.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/lincity-mac.jpg">
+  <link rel="icon" href="assets/app-icon.png" type="image/png">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap topbar">
+      <a class="brand" href="./"><img src="assets/app-icon.png" width="42" height="42" alt="">LinCity Rebuilt</a>
+      <nav aria-label="Main navigation">
+        <a href="#game">The game</a><a href="#story">Why I made it</a><a href="support/">Support</a><a href="privacy/">Privacy</a><a href="licensing/">Licensing</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">A city simulation for Mac and iPad</p>
+          <h1 id="title">LinCity<br><span>Rebuilt</span></h1>
+          <p class="lede">The turn-of-the-millennium classic LinCity, rebuilt with its original game rules and a modern interface.</p>
+          <a class="button" href="https://apps.apple.com/us/developer/james-studt/id1031986799">James Studt on the App Store</a>
+          <p class="availability">Mac and iPad · App listing to come</p>
+        </div>
+        <figure class="hero-shot">
+          <img src="assets/lincity-mac.jpg" width="1600" height="1020" fetchpriority="high" alt="LinCity Rebuilt on Mac, with its overhead town map, construction tools, and city panels">
+          <figcaption>LinCity Rebuilt on Mac</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="game" class="wrap game-layout" aria-labelledby="game-title">
+      <figure class="tablet">
+        <img src="assets/lincity-ipad.jpg" width="1440" height="1080" loading="lazy" alt="A LinCity Rebuilt starter village on iPad, with farms, homes, markets and a river">
+        <figcaption>LinCity Rebuilt on iPad</figcaption>
+      </figure>
+      <div>
+        <p class="eyebrow">The game</p>
+        <h2 id="game-title">Start with a village.</h2>
+        <p>Farmers need workers. Workers need homes and food. Markets help them trade, and tracks, roads, and eventually rail let you build beyond the next field.</p>
+        <p>As the city grows, so do its problems. Coal runs out, waste piles up, and fires can take out a neighborhood. Aim for a sustainable city or build rockets and get everybody off the planet.</p>
+        <p>Pause when you need to think. Open the Building Atlas when you need to find out what a building does.</p>
+      </div>
+    </section>
+    <section id="story" class="story" aria-labelledby="story-title">
+      <div class="wrap">
+        <h2 id="story-title">Why I made it</h2>
+        <figure class="comic">
+          <a href="https://wondermark.com/c/666/">
+            <img src="assets/wondermark-666.png" width="1200" height="463" loading="lazy" alt="Wondermark’s inventor proudly describes a wildly overengineered boot. Asked why he made it, he says he tried going without making it and that didn’t work.">
+          </a>
+          <figcaption><a href="https://wondermark.com/c/666/">Wondermark #666, “In which a Patent is filed”</a> by David Malki !</figcaption>
+        </figure>
+        <div class="prose">
+          <p>I played a lot of LinCity. Eventually I didn’t have any hardware I could play it on. I tried going without it for a while. This website gives you some idea of how well that worked.</p>
+          <p>I wanted to play the little city simulator I remembered. That turned into writing down how its economy worked, rewriting it from the ground up in Swift for Mac and iPad, and drawing a new set of tiles. I figured other people might like to play it too.</p>
+          <p>The original artwork used a small palette and some vigorous dithering. On a modern screen, it can be a bit of a shock. I couldn’t meet the original artwork’s GPL distribution terms through the App Store, so I drew new tiles to keep the streets, farms, and little buildings recognizable.</p>
+          <p>If you miss the old look, go ahead and knock your retinas out. Choose <strong>Classic</strong> under <strong>Tile Set</strong> in the City menu on Mac or the ellipsis menu on iPad. The app offers to download the original artwork, and you can use it offline after that.</p>
+        </div>
+        <figure class="classic-shot">
+          <img src="assets/lincity-classic.png" width="2316" height="1512" loading="lazy" alt="A city on two sides of a river, with vivid green fields, red roofs, industrial yards, and windmills drawn in the original LinCity artwork">
+          <figcaption>My iPad city with the <a href="licensing/">original LinCity 1.12.0 tiles</a>.</figcaption>
+        </figure>
+        <div class="prose">
+          <p>Figuring out how the original worked turned up bugs that affected play. I changed most of those to behave in ways I found less surprising, so veterans may notice a few differences. There’s no iPhone version. I’d get so tired of panning around a city on a phone that I’d never finish testing it.</p>
+          <p><a href="deviations/">See what changed from the original LinCity.</a></p>
+          <p>I may look at feedback for a short while after release. After that I expect to dust it off every so often to keep it in the App Store. In the meantime, the source is MIT licensed and you’re welcome to do something with it.</p>
+          <p class="signature">— Jim Studt</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="./">LinCity Rebuilt</a>
+      <p>© 2026 Lunarware LLC</p>
+      <nav aria-label="Footer"><a href="support/">Support</a><a href="privacy/">Privacy</a><a href="licensing/">Licensing</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

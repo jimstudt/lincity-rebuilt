@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deviations from The Original | LinCity Rebuilt</title>
+  <meta name="description" content="What changed from LinCity 1.12.0 in LinCity Rebuilt. Compare the controls, simulation, artwork, and saves.">
+  <meta name="theme-color" content="#f8f5eb">
+  <link rel="icon" href="../assets/app-icon.png" type="image/png">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap topbar">
+      <a class="brand" href="../"><img src="../assets/app-icon.png" width="42" height="42" alt="">LinCity Rebuilt</a>
+      <nav aria-label="Main navigation"><a href="../#game">The game</a><a href="../#story">Why I made it</a><a href="../support/">Support</a><a href="../privacy/">Privacy</a><a href="../licensing/">Licensing</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap text-page deviations-page">
+    <article class="prose">
+      <h1>Deviations from The Original</h1>
+      <p class="lede">LinCity Rebuilt uses LinCity 1.12.0 as its baseline. Here are the changes you may notice, along with a few original rules the rebuild makes clearer.</p>
+      <h2>Interface and time</h2>
+      <dl class="deviations-item">
+        <dt>Map and controls</dt>
+        <dd>The map pans and zooms in a resizable Mac window or across the iPad screen. Mac has collapsible sidebars and iPad has touch controls and movable panels. Both apps share one simulation and have a building picker with tile previews.</dd>
+      </dl>
+      <dl class="deviations-item">
+        <dt>Pause and decisions</dt>
+        <dd>Pause stops the simulation and gameplay timers. You can still inspect, build and bulldoze. Trade settings, blocking dialogs and route previews also suspend play and respect your earlier pause setting when they close.</dd>
+      </dl>
+      <dl class="deviations-item">
+        <dt>Simulation speed</dt>
+        <dd>The three presets keep the original nominal pace of 60, 20 or 1 real seconds per city year. The clock keeps fractions of a step, so rounding cannot turn the fastest preset into unlimited speed.</dd>
+      </dl>
+      <h2>Building and the map</h2>
+      <dl class="deviations-item">
+        <dt>Map boundary</dt>
+        <dd>The world still measures 100 by 100 cells, with a 98 by 98 buildable interior. Construction checks the outer boundary even when you zoom out far enough to see it.</dd>
+      </dl>
+      <dl class="deviations-item">
+        <dt>Starting villages</dt>
+        <dd>If 90 attempts fail to find a place for a starter village, the game generates fresh terrain and tries again. The original could keep searching the same unsuitable map.</dd>
+      </dl>
+      <dl class="deviations-item">
+        <dt>Ore mines and landfills</dt>
+        <dd>Placement checks all 16 cells of both sites. An ore mine still needs at least 1,000 ore across its site. A landfill marks its full footprint permanently and preserves the actual ore there.</dd>
+      </dl>
+      <dl class="deviations-item">
+        <dt>Blocked transport routes</dt>
+        <dd>If an obstacle blocks a track, road or rail drag, the preview shows the section you can build and its cost. Confirm it before spending anything, or adjust or cancel the route.</dd>
+      </dl>
+      <dl class="deviations-item">
+        <dt>Power lines and parks</dt>
+        <dd>Drag to place a straight row or column of power lines or parks. Matching tiles count toward the line at no extra cost. If something blocks the line, confirm the preview to build up to the obstruction.</dd>
+      </dl>
+      <dl class="deviations-item">
+        <dt>Bulldozing</dt>
+        <dd>A single site costing more than 1,000 credits to remove shows the fee and asks for confirmation. Area demolition always asks.</dd>
+      </dl>
+      <h2>Trade, power and indicators</h2>
+      <dl class="deviations-item">
+        <dt>Electricity monitoring</dt>
+        <dd>Viewing the power layer requests one unit of electricity per grid per active city day. Zooming, redrawing or opening the minimap cannot increase that day’s charge.</dd>
+      </dl>
+      <dl class="deviations-item">
+        <dt>Markets and ports</dt>
+        <dd>Markets have one transport exchange switch each for food, jobs, coal, ore, goods and steel. A switch allows stock to move in either direction. Waste exchange is automatic and nearby buildings can still trade directly. Ports keep separate Import and Export switches.</dd>
+      </dl>
+      <dl class="deviations-item">
+        <dt>Coal deliveries to power plants</dt>
+        <dd>Both loading approaches require a crew. If workers are unavailable, the north-side approach now leaves coal on the transport tile and avoids generating pollution from a delivery that never happened.</dd>
+      </dl>
+      <dl class="deviations-item">
+        <dt>Transport capacity</dt>
+        <dd>Neighboring tracks, roads and rail still balance raw quantities. Each tile now stops accepting a resource at its capacity. Market exchanges still balance by relative capacity and can draw down old surpluses. Road and rail wear can only turn goods and steel into waste if the waste fits. Excess cargo in older Rebuilt saves waits on its transport tile until there is room.</dd>
+      </dl>
+      <dl class="deviations-item">
+        <dt>Starvation history</dt>
+        <dd>A home that has never gone hungry starts out healthy on the Starvation layer. An actual starvation event on the first day still counts.</dd>
+      </dl>
+      <h2>Artwork and production cues</h2>
+      <dl class="deviations-item">
+        <dt>Map artwork and animation</dt>
+        <dd>New tiles ship with the game. Classic tiles are available as an optional download. Stock and activity determine the image you see, and timed artwork follows active play. Farm seasons and power-line pulses vary by location without changing the simulation.</dd>
+      </dl>
+      <dl class="deviations-item">
+        <dt>Commune campfires</dt>
+        <dd>The steel-production campfire appears if the commune ships steel at the day-40 check and moves coal, ore or waste at the day-48 check. Handling other cargo on day 40 no longer disqualifies a commune that shipped steel.</dd>
+      </dl>
+      <dl class="deviations-item">
+        <dt>Farm seasons</dt>
+        <dd>Active farms advance to their next image every 300 city days, cycling through sowing, shoots, ripening and harvest. The original held a single image for each year of the four-year rotation. Farm output is still food.</dd>
+      </dl>
+      <dl class="deviations-item">
+        <dt>Pottery kilns</dt>
+        <dd>When supplies run out, the artwork shows empty bays until a successful retry. While working, the lower kiln smokes after a completed month with 100 productive days. The upper kiln signals a lighter month. Supply and output blockages take precedence.</dd>
+      </dl>
+      <h2>Saves and city goals</h2>
+      <dl class="deviations-item">
+        <dt>Save format</dt>
+        <dd>Rebuilt resumes your current city automatically and keeps named saves as separate restore points. Its save format is incompatible with original LinCity saves and scenarios.</dd>
+      </dl>
+      <dl class="deviations-item">
+        <dt>Exact continuation</dt>
+        <dd>Saves retain the random sequence, timers and in-progress state, including the year’s university intake. With the same game rules, commands and active play time, a saved city evolves the same way when reopened on either platform.</dd>
+      </dl>
+      <dl class="deviations-item">
+        <dt>Local saves and iCloud</dt>
+        <dd>The game saves locally first, then syncs through your private iCloud account when available. If two devices change the same save independently, both versions are kept so you can choose which to continue or keep both cities.</dd>
+      </dl>
+      <dl class="deviations-item">
+        <dt>Rocket evacuation</dt>
+        <dd>Passenger flights stop boarding at 1,000 people. Each flight starts at a randomly chosen occupied home, giving homes across the map a turn to board first. The result shows the actual number evacuated, including on the final flight.</dd>
+      </dl>
+      <dl class="deviations-item">
+        <dt>Sustainability tolerances</dt>
+        <dd>The rebuild follows the original simulation’s thresholds where the old documentation differs. Population can vary by up to 2.5% and technology can fall by up to 1% from its tracked high, subject to the original minimums.</dd>
+      </dl>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="../">LinCity Rebuilt</a>
+      <p>© 2026 Lunarware LLC</p>
+      <nav aria-label="Footer"><a href="../support/">Support</a><a href="../privacy/">Privacy</a><a href="../licensing/">Licensing</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

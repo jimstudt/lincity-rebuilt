@@ -1,0 +1,125 @@
+:root {
+  color-scheme: light;
+  --paper: #f8f5eb;
+  --ink: #202c24;
+  --muted: #515e53;
+  --green: #215639;
+  --line: #d5dccd;
+  --serif: Georgia, "Times New Roman", serif;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem / 1.6 system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { display: flex; flex-direction: column; min-height: 100vh; margin: 0; }
+main { flex: 1; }
+a { color: var(--green); text-underline-offset: .2em; }
+a:focus-visible { outline: 2px solid var(--green); outline-offset: 5px; }
+img { display: block; max-width: 100%; height: auto; }
+figure { margin: 0; }
+p { margin: 0 0 1em; }
+h1, h2 {
+  margin: 0 0 .45em;
+  font-family: var(--serif);
+  line-height: 1.04;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(3.1rem, 7vw, 5.5rem); }
+h2 { font-size: clamp(2.1rem, 4vw, 3.3rem); }
+.wrap { width: min(1180px, 100% - 3rem); margin-inline: auto; }
+.skip { position: absolute; z-index: 1; top: .5rem; left: .75rem; padding: .55rem; background: var(--paper); }
+.skip:not(:focus) { clip-path: inset(50%); }
+
+.site-header { border-bottom: 1px solid var(--line); }
+.topbar, .footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .7rem 1.25rem;
+  padding-block: .85rem;
+}
+.brand, nav a { color: var(--ink); text-decoration: none; }
+.brand { display: inline-flex; gap: .65rem; align-items: center; font-weight: 750; }
+.brand img { width: 2.625rem; border-radius: 23%; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.3rem; }
+nav a { font-size: .9rem; font-weight: 650; }
+nav a:hover, nav a[aria-current="page"] { color: var(--green); text-decoration: underline; }
+
+.hero {
+  background-color: #e1e9da;
+  background-image: linear-gradient(90deg, #47654c10 1px, transparent 1px),
+                    linear-gradient(#47654c10 1px, transparent 1px);
+  background-size: 2rem 2rem;
+  border-bottom: 1px solid var(--line);
+}
+.hero-layout, .game-layout, .support-layout {
+  display: grid;
+  align-items: center;
+  gap: clamp(2rem, 4vw, 4.25rem);
+  padding-block: clamp(2.75rem, 7vw, 6rem);
+}
+.hero-layout { grid-template-columns: minmax(0, .8fr) minmax(0, 1.45fr); }
+.hero h1 { font-size: clamp(3.6rem, 7vw, 6.7rem); line-height: .9; }
+.hero h1 span { color: var(--green); }
+.eyebrow {
+  margin-bottom: 1rem;
+  color: var(--green);
+  font-size: .78rem;
+  font-weight: 750;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.lede { max-width: 40ch; font-size: clamp(1.1rem, 1.8vw, 1.28rem); }
+.button {
+  display: inline-block;
+  padding: .68rem 1.1rem;
+  border-radius: .45rem;
+  background: var(--green);
+  color: white;
+  font-weight: 700;
+  font-size: .94rem;
+  text-decoration: none;
+}
+.button:hover { background: #183e2b; }
+.availability, .email { margin-top: .6rem; font-size: .86rem; color: var(--muted); }
+.hero-shot img, .tablet img, .mascot img, .classic-shot img {
+  width: 100%;
+  border: 1px solid #31513b40;
+  border-radius: .72rem;
+  box-shadow: 0 .65rem 1.45rem #1f362825;
+}
+figcaption { margin-top: .65rem; color: var(--muted); font-size: .86rem; text-align: center; }
+.game-layout { grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); }
+
+.story { padding-block: clamp(2.75rem, 7vw, 5.5rem); border-top: 1px solid var(--line); background: #eeefe2; }
+.story h2 { text-align: center; }
+.comic { max-width: 930px; margin: 1.75rem auto 2.1rem; }
+.comic > a { display: block; }
+.comic img { width: 100%; border-radius: .35rem; }
+.classic-shot { max-width: 970px; margin: 1.65rem auto 2.1rem; }
+.prose { max-width: 65ch; margin-inline: auto; }
+.signature { font-weight: 650; }
+
+.support-layout { grid-template-columns: minmax(0, .86fr) minmax(0, 1.24fr); align-items: start; }
+.support-copy h2, .text-page h2 { margin-top: 1.45em; font-size: 1.65rem; }
+.text-page { padding-block: clamp(2.75rem, 7vw, 6rem); }
+.text-page .prose { margin-inline: 0; }
+.deviations-page h1 { font-size: clamp(2.45rem, 6vw, 4rem); }
+.deviations-item dt { font-weight: 700; }
+.deviations-item dd { margin: .2rem 0 0; }
+.site-footer { border-top: 1px solid var(--line); }
+.footer-inner { padding-block: 1.3rem; }
+.footer-inner p { margin: 0; color: var(--muted); font-size: .85rem; }
+
+@media (max-width: 780px) {
+  .hero-layout, .game-layout, .support-layout { grid-template-columns: minmax(0, 1fr); }
+  .tablet { grid-row: 2; }
+}
+
+@media (max-width: 480px) {
+  .wrap { width: calc(100% - 2rem); }
+  .topbar nav { width: 100%; gap: .25rem 1rem; }
+}

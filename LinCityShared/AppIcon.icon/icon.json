@@ -1,0 +1,31 @@
+{
+  "fill" : {
+    "automatic-gradient" : "srgb:0.21600,0.54100,0.15700,1.00000"
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "image-name" : "03 City.png",
+          "name" : "City"
+        },
+        {
+          "image-name" : "02 Letter L.png",
+          "name" : "Letter L"
+        }
+      ],
+      "name" : "City monogram",
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.45
+      },
+      "translucency" : {
+        "enabled" : false,
+        "value" : 0.5
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "squares" : "shared"
+  }
+}

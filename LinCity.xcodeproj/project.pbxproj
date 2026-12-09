@@ -1,0 +1,1070 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		09CA38FAE4D3560EE26460E9 /* CityStorage.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0141124FFC63731836478004 /* CityStorage.framework */; };
+		2446F55183BC48F79298AB42 /* CityStorage.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0141124FFC63731836478004 /* CityStorage.framework */; };
+		24DAB852FC6831532D968833 /* CityStorage.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 0141124FFC63731836478004 /* CityStorage.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		3C0A65CD0F2474027CB37480 /* CitySimulation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5E9BC02533B13DC3382E92C9 /* CitySimulation.framework */; };
+		4073D993ECFB45C495B5C104 /* CityStorage.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 0141124FFC63731836478004 /* CityStorage.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		85C4A319EE7B4DC4FB7E80F3 /* CityStorage.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0141124FFC63731836478004 /* CityStorage.framework */; };
+		9A00E5FEC30CC537F6EBFF9B /* CityStorage.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0141124FFC63731836478004 /* CityStorage.framework */; };
+		B38714BC7C88CBF2EED1AEBC /* CitySimulation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5E9BC02533B13DC3382E92C9 /* CitySimulation.framework */; };
+		B79E62F0ED06466FA06F5F67 /* CitySimulation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5E9BC02533B13DC3382E92C9 /* CitySimulation.framework */; };
+		BC37B647F4DA4675B086FD67 /* CitySimulation.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 5E9BC02533B13DC3382E92C9 /* CitySimulation.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		F2AA297C1A3D30D7907ABBE8 /* CitySimulation.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 5E9BC02533B13DC3382E92C9 /* CitySimulation.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		F3D540CB642F654DF413DE9C /* CitySimulation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5E9BC02533B13DC3382E92C9 /* CitySimulation.framework */; };
+		FED6304B076BF695952B81DB /* CitySimulation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5E9BC02533B13DC3382E92C9 /* CitySimulation.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0CCB236E632544AEABE66234 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A2C37EF125A7E9061C28E18E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CCF0486F8C4F6ACDF6A494AF;
+			remoteInfo = CitySimulation;
+		};
+		38D1494F30C4BF2900D2D838 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A2C37EF125A7E9061C28E18E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CCF0486F8C4F6ACDF6A494AF;
+			remoteInfo = CitySimulation;
+		};
+		38D1495030C4BF2900D2D838 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A2C37EF125A7E9061C28E18E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 586E946725A4D5052E6CE370;
+			remoteInfo = CityStorage;
+		};
+		38D1495130C4BF2900D2D838 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A2C37EF125A7E9061C28E18E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CCF0486F8C4F6ACDF6A494AF;
+			remoteInfo = CitySimulation;
+		};
+		38D1495230C4BF2900D2D838 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A2C37EF125A7E9061C28E18E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 586E946725A4D5052E6CE370;
+			remoteInfo = CityStorage;
+		};
+		38D1495330C4BF2900D2D838 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A2C37EF125A7E9061C28E18E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 411C6C113CEEAC257D69D7E3;
+			remoteInfo = LinCity;
+		};
+		5FA282D2E04C4D51843550BC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A2C37EF125A7E9061C28E18E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 16EC0E2BAF574BAB9DC92EB6;
+			remoteInfo = LinCityPad;
+		};
+		6868EFFDDA5EDB04707FA816 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A2C37EF125A7E9061C28E18E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 586E946725A4D5052E6CE370;
+			remoteInfo = CityStorage;
+		};
+		B50EF9BD8E4E47B15601EA19 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A2C37EF125A7E9061C28E18E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CCF0486F8C4F6ACDF6A494AF;
+			remoteInfo = CitySimulation;
+		};
+		C5B2471B2E9340DFA5D9EC43 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A2C37EF125A7E9061C28E18E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 586E946725A4D5052E6CE370;
+			remoteInfo = CityStorage;
+		};
+		F1C3F0EBC8CD357B13CC95DD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A2C37EF125A7E9061C28E18E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CCF0486F8C4F6ACDF6A494AF;
+			remoteInfo = CitySimulation;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		0A551EF14347DCBFDC555E4F /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				F2AA297C1A3D30D7907ABBE8 /* CitySimulation.framework in Embed Frameworks */,
+				24DAB852FC6831532D968833 /* CityStorage.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		319026D9F4F64ED49C7E0AA6 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				BC37B647F4DA4675B086FD67 /* CitySimulation.framework in Embed Frameworks */,
+				4073D993ECFB45C495B5C104 /* CityStorage.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0141124FFC63731836478004 /* CityStorage.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = CityStorage.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		15AE72AB166E4D8BB9402140 /* LinCityPad.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LinCityPad.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		38D148F130C4BE7100D2D838 /* CloudKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CloudKit.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk/System/Library/Frameworks/CloudKit.framework; sourceTree = DEVELOPER_DIR; };
+		5E9BC02533B13DC3382E92C9 /* CitySimulation.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = CitySimulation.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		76D01C38D07E486880A5829B /* LinCityPadTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LinCityPadTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AC48B6832EBE96D7B2FCC8DA /* CitySimulationTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CitySimulationTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B0057E7104194A9434FDF0CA /* LinCityMacTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LinCityMacTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C768E455004849D9C976AB28 /* LinCity.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LinCity.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		0341362D09B4D8E3D1FA5457 /* LinCityMac */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = LinCityMac;
+			sourceTree = "<group>";
+		};
+		0C1722729D07BEED2DFDD9E5 /* CitySimulation */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = CitySimulation;
+			sourceTree = "<group>";
+		};
+		2279516C75586274F52CC5A3 /* CityStorage */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = CityStorage;
+			sourceTree = "<group>";
+		};
+		65F3993C726D47148C8AA2A0 /* LinCityPadTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = LinCityPadTests;
+			sourceTree = "<group>";
+		};
+		67339508AB724425A04D79A2 /* LinCityShared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFolders = (
+				DefaultTiles,
+				DevelopmentTiles,
+			);
+			path = LinCityShared;
+			sourceTree = "<group>";
+		};
+		8B0A7B2C2E684BDE81B3AAA9 /* LinCityPad */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = LinCityPad;
+			sourceTree = "<group>";
+		};
+		BC8F73CE416594FD519FD562 /* CitySimulationTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = CitySimulationTests;
+			sourceTree = "<group>";
+		};
+		D995D079F3A5E0212902A7C7 /* LinCityMacTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = LinCityMacTests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1FDF1501501F499D2365934B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B38714BC7C88CBF2EED1AEBC /* CitySimulation.framework in Frameworks */,
+				9A00E5FEC30CC537F6EBFF9B /* CityStorage.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3CE5B34609AF4BA94C524860 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FED6304B076BF695952B81DB /* CitySimulation.framework in Frameworks */,
+				09CA38FAE4D3560EE26460E9 /* CityStorage.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3CEC58DEB857E490D541B75A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3C0A65CD0F2474027CB37480 /* CitySimulation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		56CD53CF1F984CE2A18BC05B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B79E62F0ED06466FA06F5F67 /* CitySimulation.framework in Frameworks */,
+				2446F55183BC48F79298AB42 /* CityStorage.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A107076C5A545B3AFFF50FF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6BEBBC391F1DE9E80CDF4303 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F3D540CB642F654DF413DE9C /* CitySimulation.framework in Frameworks */,
+				85C4A319EE7B4DC4FB7E80F3 /* CityStorage.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B409DFF1ADDD9A7AF0F4FCDF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		38D148F030C4BE7100D2D838 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				38D148F130C4BE7100D2D838 /* CloudKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		E96857C58F716104CAEAD648 = {
+			isa = PBXGroup;
+			children = (
+				0341362D09B4D8E3D1FA5457 /* LinCityMac */,
+				67339508AB724425A04D79A2 /* LinCityShared */,
+				8B0A7B2C2E684BDE81B3AAA9 /* LinCityPad */,
+				D995D079F3A5E0212902A7C7 /* LinCityMacTests */,
+				65F3993C726D47148C8AA2A0 /* LinCityPadTests */,
+				0C1722729D07BEED2DFDD9E5 /* CitySimulation */,
+				2279516C75586274F52CC5A3 /* CityStorage */,
+				BC8F73CE416594FD519FD562 /* CitySimulationTests */,
+				38D148F030C4BE7100D2D838 /* Frameworks */,
+				FE0A091FDBFB3E9C31B7A1BD /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		FE0A091FDBFB3E9C31B7A1BD /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C768E455004849D9C976AB28 /* LinCity.app */,
+				15AE72AB166E4D8BB9402140 /* LinCityPad.app */,
+				B0057E7104194A9434FDF0CA /* LinCityMacTests.xctest */,
+				76D01C38D07E486880A5829B /* LinCityPadTests.xctest */,
+				5E9BC02533B13DC3382E92C9 /* CitySimulation.framework */,
+				0141124FFC63731836478004 /* CityStorage.framework */,
+				AC48B6832EBE96D7B2FCC8DA /* CitySimulationTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		16EC0E2BAF574BAB9DC92EB6 /* LinCityPad */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 74F826660804490F808F5A1E /* Build configuration list for PBXNativeTarget "LinCityPad" */;
+			buildPhases = (
+				F1F53668F07840FC9650C299 /* Sources */,
+				56CD53CF1F984CE2A18BC05B /* Frameworks */,
+				4F627C76916D46AFAB9976A5 /* Resources */,
+				319026D9F4F64ED49C7E0AA6 /* Embed Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				EF75FC7B647F40F28839709E /* PBXTargetDependency */,
+				9551B1A8F65F4BA6862C44BB /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				67339508AB724425A04D79A2 /* LinCityShared */,
+				8B0A7B2C2E684BDE81B3AAA9 /* LinCityPad */,
+			);
+			name = LinCityPad;
+			productName = LinCityPad;
+			productReference = 15AE72AB166E4D8BB9402140 /* LinCityPad.app */;
+			productType = "com.apple.product-type.application";
+		};
+		313BD4B708764B0C31540177 /* CitySimulationTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CB3B8A65DE4C183518184756 /* Build configuration list for PBXNativeTarget "CitySimulationTests" */;
+			buildPhases = (
+				17F89AF7C186B9C2826E9A2C /* Sources */,
+				6BEBBC391F1DE9E80CDF4303 /* Frameworks */,
+				FCF0FB896BA24F5661A725F4 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E924E7CF5EC4C549FF3775A7 /* PBXTargetDependency */,
+				21536A464DDD7E160FB4AC72 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				BC8F73CE416594FD519FD562 /* CitySimulationTests */,
+			);
+			name = CitySimulationTests;
+			productName = CitySimulationTests;
+			productReference = AC48B6832EBE96D7B2FCC8DA /* CitySimulationTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		38F6BF80077541859324E77D /* LinCityPadTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F5C8FEE361094B75B4C78701 /* Build configuration list for PBXNativeTarget "LinCityPadTests" */;
+			buildPhases = (
+				5F0F2EBBC3034B0BAB6A81A4 /* Sources */,
+				5A107076C5A545B3AFFF50FF /* Frameworks */,
+				0A8B609E2994421D870ACCCD /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1410998D4CFB49E0AD1ED32C /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				65F3993C726D47148C8AA2A0 /* LinCityPadTests */,
+			);
+			name = LinCityPadTests;
+			productName = LinCityPadTests;
+			productReference = 76D01C38D07E486880A5829B /* LinCityPadTests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		411C6C113CEEAC257D69D7E3 /* LinCity */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 353904154EA27B785AE9A934 /* Build configuration list for PBXNativeTarget "LinCity" */;
+			buildPhases = (
+				DDDA8B1A1F004DA6287DFFF8 /* Sources */,
+				1FDF1501501F499D2365934B /* Frameworks */,
+				4F8B1AD5CDA987AE07888261 /* Resources */,
+				0A551EF14347DCBFDC555E4F /* Embed Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				66DBDA993F64A1D09596772D /* PBXTargetDependency */,
+				2244DC90E56E6394293DE213 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				0341362D09B4D8E3D1FA5457 /* LinCityMac */,
+				67339508AB724425A04D79A2 /* LinCityShared */,
+			);
+			name = LinCity;
+			productName = LinCity;
+			productReference = C768E455004849D9C976AB28 /* LinCity.app */;
+			productType = "com.apple.product-type.application";
+		};
+		586E946725A4D5052E6CE370 /* CityStorage */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 65B03D7A824069B8341BCAC3 /* Build configuration list for PBXNativeTarget "CityStorage" */;
+			buildPhases = (
+				42508660E40DD8716C34D4F3 /* Sources */,
+				3CEC58DEB857E490D541B75A /* Frameworks */,
+				3948EEEE93B49A1E3A2FE9D4 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BD2E732CE4C5E56AB5806EC1 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				2279516C75586274F52CC5A3 /* CityStorage */,
+			);
+			name = CityStorage;
+			productName = CityStorage;
+			productReference = 0141124FFC63731836478004 /* CityStorage.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+		9695E5034E609721A89E1CCB /* LinCityMacTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0E7E13608B02F17354666E36 /* Build configuration list for PBXNativeTarget "LinCityMacTests" */;
+			buildPhases = (
+				7D14A03B56FAE804091AFCD3 /* Sources */,
+				3CE5B34609AF4BA94C524860 /* Frameworks */,
+				499643DE815AB1153AF8CD20 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				EB0F2DB7E887DC593FDFA5AD /* PBXTargetDependency */,
+				46217D4FB0B4B9A27C7686BB /* PBXTargetDependency */,
+				7D635691E9005A6DEB99C47A /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				D995D079F3A5E0212902A7C7 /* LinCityMacTests */,
+			);
+			name = LinCityMacTests;
+			productName = LinCityMacTests;
+			productReference = B0057E7104194A9434FDF0CA /* LinCityMacTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		CCF0486F8C4F6ACDF6A494AF /* CitySimulation */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 27103918BF35F490B6BB96B1 /* Build configuration list for PBXNativeTarget "CitySimulation" */;
+			buildPhases = (
+				4E3DC46A428114BCF399DC91 /* Sources */,
+				B409DFF1ADDD9A7AF0F4FCDF /* Frameworks */,
+				7247460E5E4D9334E3C53960 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				0C1722729D07BEED2DFDD9E5 /* CitySimulation */,
+			);
+			name = CitySimulation;
+			productName = CitySimulation;
+			productReference = 5E9BC02533B13DC3382E92C9 /* CitySimulation.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A2C37EF125A7E9061C28E18E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2720;
+			};
+			buildConfigurationList = 894B0B49E0E9B0757F06F666 /* Build configuration list for PBXProject "LinCity" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = E96857C58F716104CAEAD648;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = FE0A091FDBFB3E9C31B7A1BD /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				411C6C113CEEAC257D69D7E3 /* LinCity */,
+				16EC0E2BAF574BAB9DC92EB6 /* LinCityPad */,
+				9695E5034E609721A89E1CCB /* LinCityMacTests */,
+				38F6BF80077541859324E77D /* LinCityPadTests */,
+				CCF0486F8C4F6ACDF6A494AF /* CitySimulation */,
+				586E946725A4D5052E6CE370 /* CityStorage */,
+				313BD4B708764B0C31540177 /* CitySimulationTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0A8B609E2994421D870ACCCD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3948EEEE93B49A1E3A2FE9D4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		499643DE815AB1153AF8CD20 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4F627C76916D46AFAB9976A5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4F8B1AD5CDA987AE07888261 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7247460E5E4D9334E3C53960 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FCF0FB896BA24F5661A725F4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		17F89AF7C186B9C2826E9A2C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		42508660E40DD8716C34D4F3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4E3DC46A428114BCF399DC91 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5F0F2EBBC3034B0BAB6A81A4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7D14A03B56FAE804091AFCD3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DDDA8B1A1F004DA6287DFFF8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F1F53668F07840FC9650C299 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1410998D4CFB49E0AD1ED32C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 16EC0E2BAF574BAB9DC92EB6 /* LinCityPad */;
+			targetProxy = 5FA282D2E04C4D51843550BC /* PBXContainerItemProxy */;
+		};
+		21536A464DDD7E160FB4AC72 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 586E946725A4D5052E6CE370 /* CityStorage */;
+			targetProxy = 6868EFFDDA5EDB04707FA816 /* PBXContainerItemProxy */;
+		};
+		2244DC90E56E6394293DE213 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 586E946725A4D5052E6CE370 /* CityStorage */;
+			targetProxy = 38D1495030C4BF2900D2D838 /* PBXContainerItemProxy */;
+		};
+		46217D4FB0B4B9A27C7686BB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 586E946725A4D5052E6CE370 /* CityStorage */;
+			targetProxy = 38D1495230C4BF2900D2D838 /* PBXContainerItemProxy */;
+		};
+		66DBDA993F64A1D09596772D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CCF0486F8C4F6ACDF6A494AF /* CitySimulation */;
+			targetProxy = 38D1494F30C4BF2900D2D838 /* PBXContainerItemProxy */;
+		};
+		7D635691E9005A6DEB99C47A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 411C6C113CEEAC257D69D7E3 /* LinCity */;
+			targetProxy = 38D1495330C4BF2900D2D838 /* PBXContainerItemProxy */;
+		};
+		9551B1A8F65F4BA6862C44BB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 586E946725A4D5052E6CE370 /* CityStorage */;
+			targetProxy = C5B2471B2E9340DFA5D9EC43 /* PBXContainerItemProxy */;
+		};
+		BD2E732CE4C5E56AB5806EC1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CCF0486F8C4F6ACDF6A494AF /* CitySimulation */;
+			targetProxy = B50EF9BD8E4E47B15601EA19 /* PBXContainerItemProxy */;
+		};
+		E924E7CF5EC4C549FF3775A7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CCF0486F8C4F6ACDF6A494AF /* CitySimulation */;
+			targetProxy = F1C3F0EBC8CD357B13CC95DD /* PBXContainerItemProxy */;
+		};
+		EB0F2DB7E887DC593FDFA5AD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CCF0486F8C4F6ACDF6A494AF /* CitySimulation */;
+			targetProxy = 38D1495130C4BF2900D2D838 /* PBXContainerItemProxy */;
+		};
+		EF75FC7B647F40F28839709E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CCF0486F8C4F6ACDF6A494AF /* CitySimulation */;
+			targetProxy = 0CCB236E632544AEABE66234 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		04A31CA73D68FE4FA427BCBE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = "macosx iphoneos iphonesimulator";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 2;
+			};
+			name = Release;
+		};
+		16FA1625E88CD612F041BF48 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DEVELOPMENT_TEAM = HJS98U3F75;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.lincity.CityStorage;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		3B980F33F1C64D3CBCA375EB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HJS98U3F75;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AppInfo.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "LinCity Rebuilt";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lunarware.LinCity;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TARGETED_DEVICE_FAMILY = 2;
+			};
+			name = Debug;
+		};
+		3D5875CA59EBEB37D63B8CA6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@loader_path/../Frameworks",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.lincity.CitySimulationTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		4C165151094685EE8A5651D5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HJS98U3F75;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AppInfo.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "LinCity Rebuilt";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.simulation-games";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Jim Studt";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lunarware.LinCity;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+			};
+			name = Debug;
+		};
+		6F44814EA788BE76A10C3DD1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@loader_path/../Frameworks",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.lincity.CitySimulationTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		792E9E7C2C3D629506A5FC22 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DEVELOPMENT_TEAM = HJS98U3F75;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.lincity.CitySimulation;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		80E5512242BF5D442F46A407 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DEVELOPMENT_TEAM = HJS98U3F75;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.lincity.CitySimulation;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		A230144E871F576A2CC6FE30 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = HJS98U3F75;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.lincity.LinCityMacTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LinCity.app/Contents/MacOS/LinCity";
+			};
+			name = Release;
+		};
+		B31871DCBD01F351DF764142 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = "macosx iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 2;
+			};
+			name = Debug;
+		};
+		B761E2C5A939C2258C9614FC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = HJS98U3F75;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.lincity.LinCityMacTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LinCity.app/Contents/MacOS/LinCity";
+			};
+			name = Debug;
+		};
+		C5F0EBC2A89340ADB08A518F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = HJS98U3F75;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.lincity.LinCityPadTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TARGETED_DEVICE_FAMILY = 2;
+				TEST_TARGET_NAME = LinCityPad;
+			};
+			name = Release;
+		};
+		EC520F837B6B59134629A7B5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DEVELOPMENT_TEAM = HJS98U3F75;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.lincity.CityStorage;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		ED30D5B05BAA4052A8A84689 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = HJS98U3F75;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.lincity.LinCityPadTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TARGETED_DEVICE_FAMILY = 2;
+				TEST_TARGET_NAME = LinCityPad;
+			};
+			name = Debug;
+		};
+		F3853DEFC2C4DCB0681133CD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HJS98U3F75;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AppInfo.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "LinCity Rebuilt";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.simulation-games";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Jim Studt";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lunarware.LinCity;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+			};
+			name = Release;
+		};
+		F8CFE1D0D3504CAE9F3D496C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HJS98U3F75;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AppInfo.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "LinCity Rebuilt";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lunarware.LinCity;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TARGETED_DEVICE_FAMILY = 2;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0E7E13608B02F17354666E36 /* Build configuration list for PBXNativeTarget "LinCityMacTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B761E2C5A939C2258C9614FC /* Debug */,
+				A230144E871F576A2CC6FE30 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		27103918BF35F490B6BB96B1 /* Build configuration list for PBXNativeTarget "CitySimulation" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				792E9E7C2C3D629506A5FC22 /* Debug */,
+				80E5512242BF5D442F46A407 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		353904154EA27B785AE9A934 /* Build configuration list for PBXNativeTarget "LinCity" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4C165151094685EE8A5651D5 /* Debug */,
+				F3853DEFC2C4DCB0681133CD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		65B03D7A824069B8341BCAC3 /* Build configuration list for PBXNativeTarget "CityStorage" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EC520F837B6B59134629A7B5 /* Debug */,
+				16FA1625E88CD612F041BF48 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		74F826660804490F808F5A1E /* Build configuration list for PBXNativeTarget "LinCityPad" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3B980F33F1C64D3CBCA375EB /* Debug */,
+				F8CFE1D0D3504CAE9F3D496C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		894B0B49E0E9B0757F06F666 /* Build configuration list for PBXProject "LinCity" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B31871DCBD01F351DF764142 /* Debug */,
+				04A31CA73D68FE4FA427BCBE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CB3B8A65DE4C183518184756 /* Build configuration list for PBXNativeTarget "CitySimulationTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6F44814EA788BE76A10C3DD1 /* Debug */,
+				3D5875CA59EBEB37D63B8CA6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F5C8FEE361094B75B4C78701 /* Build configuration list for PBXNativeTarget "LinCityPadTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ED30D5B05BAA4052A8A84689 /* Debug */,
+				C5F0EBC2A89340ADB08A518F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A2C37EF125A7E9061C28E18E /* Project object */;
+}
