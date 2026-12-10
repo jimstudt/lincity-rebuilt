@@ -61,13 +61,11 @@ private struct DitheredFarmTiles: TileSet {
 }
 
 @MainActor struct MetalMapTests {
-    @Test("The Metal atlas preserves artwork colors and masks exposed grass")
+    @Test("The Metal atlas preserves the packaged tile pixels")
     func atlas() throws {
         let device = try #require(MTLCreateSystemDefaultDevice())
         let tiles = try Tiles.defaultTiles.get()
         let atlas = try MapAtlas(device: device, tiles: tiles)
-        let grass = try #require(tiles["green"]).rgba
-        let cell = Tiles.cellSide
         for (name, side) in Tiles.sizes {
             let sprite = try #require(tiles[name])
             let origin = try atlas.origin(name)
@@ -77,22 +75,7 @@ private struct DitheredFarmTiles: TileSet {
                     bytes.baseAddress!, bytesPerRow: side * 4,
                     from: MTLRegionMake2D(Int(origin.x), Int(origin.y), side, side), mipmapLevel: 0)
             }
-            var expected = sprite.rgba
-            if name.hasPrefix("powerl") || name.hasPrefix("substation-")
-                || name.hasPrefix("oremine")
-                || ["parkland-plane", "powerssolar", "shanty"].contains(name) {
-                for y in 0..<side {
-                    for x in 0..<side {
-                        let offset = (y * side + x) * 4
-                        let background = (y % cell * cell + x % cell) * 4
-                        if sprite.rgba[offset..<(offset + 4)] == grass[background..<(background + 4)] {
-                            expected[offset + 3] = 0
-                        }
-                    }
-                }
-                #expect(expected != sprite.rgba, "No grass background found for \(name)")
-            }
-            #expect(pixels == expected, "Artwork mismatch for \(name)")
+            #expect(pixels == sprite.rgba, "Artwork mismatch for \(name)")
         }
     }
 
@@ -102,13 +85,13 @@ private struct DitheredFarmTiles: TileSet {
         game.city.world = World()
         let sites: [(BuildingKind, Position)] = [
             (.powerLine, Position(20, 20)), (.park, Position(21, 20)), (.substation, Position(22, 20)),
-            (.solarPlant, Position(26, 20)),
-            (.oreMine, Position(30, 20)),
+            (.solarPlant, Position(26, 20)), (.oreMine, Position(30, 20)), (.cricketPitch, Position(20, 22)),
+            (.coalMine, Position(20, 25)), (.rocketPad, Position(25, 25)), (.landfill, Position(30, 25)),
         ]
         let shanty = Position(24, 20)
         game.camera.scale = 16
-        game.camera.size = CGSize(width: 224, height: 64)
-        game.camera.center = CGPoint(x: 27, y: 22)
+        game.camera.size = CGSize(width: 224, height: 144)
+        game.camera.center = CGPoint(x: 27, y: 24.5)
         let bare = try MapPixels(game)
         for (kind, origin) in sites {
             game.city.world.install(Building(kind, at: origin))
@@ -125,23 +108,37 @@ private struct DitheredFarmTiles: TileSet {
             let building = try #require(game.city.world.buildings[origin])
             return (artwork.tile(for: building), origin)
         } + [("shanty", shanty)]
+        for y in 0..<bare.height {
+            for x in 0..<bare.width {
+                let offset = (y % cell * cell + x % cell) * 4
+                let expected = SIMD4(grass[offset], grass[offset + 1], grass[offset + 2], 255)
+                guard bare[x, y] == expected else {
+                    Issue.record("Empty terrain does not match green.png at \(x), \(y)")
+                    return
+                }
+            }
+        }
         for (name, origin) in sprites {
             let sprite = try #require(tiles[name])
             let side = sprite.image.width
+            var hasExposedGrass = false
             for y in 0..<side {
                 for x in 0..<side {
                     let offset = (y * side + x) * 4
                     let background = (y % cell * cell + x % cell) * 4
                     let column = (origin.x - 20) * cell + x
-                    let expected = sprite.rgba[offset..<(offset + 4)] == grass[background..<(background + 4)]
-                        ? bare[column, y]
+                    let row = (origin.y - 20) * cell + y
+                    let matchesGrass = sprite.rgba[offset..<(offset + 4)] == grass[background..<(background + 4)]
+                    hasExposedGrass = hasExposedGrass || matchesGrass
+                    let expected = matchesGrass ? bare[column, row]
                         : SIMD4(sprite.rgba[offset], sprite.rgba[offset + 1], sprite.rgba[offset + 2], 255)
-                    if built[column, y] != expected {
+                    if built[column, row] != expected {
                         Issue.record("Incorrect \(name) pixel at \(x), \(y)")
                         return
                     }
                 }
             }
+            #expect(hasExposedGrass, "No exposed grass in \(name)")
         }
     }
 

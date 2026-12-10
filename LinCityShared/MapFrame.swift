@@ -8,7 +8,6 @@ struct MapCell {
     var texel: SIMD2<UInt16>
     /// One-based world index of the building origin. Zero means no building.
     var buildingOrigin: UInt16 = 0
-    var terrain: UInt8 = 1
     var route: UInt8 = 0
     var tint = SIMD4<UInt8>.zero
     /// RGB is the overview color. The fourth byte records inspection coverage eligibility.
@@ -37,11 +36,6 @@ struct MapAtlas {
 
     init(device: MTLDevice, tiles: any TileSet) throws {
         let sizes = Tiles.sizes.sorted(by: { $0.key < $1.key })
-        guard let grass = tiles[Self.grass] else { throw TileSetError.missingTile(Self.grass) }
-        guard grass.rgba.count == Tiles.cellSide * Tiles.cellSide * 4 else {
-            throw MapRenderError.invalidSprite(Self.grass)
-        }
-        let grassPixels = Self.pixels(in: grass.rgba)
         let border = Self.border
         let slot = 4 * Tiles.cellSide + 2 * border
         let columns = 16
@@ -67,12 +61,8 @@ struct MapAtlas {
             let x = index % columns * slot
             let y = index / columns * slot
             origins[name] = SIMD2(UInt16(x + border), UInt16(y + border))
-            let hasGrassBackground = name.hasPrefix("powerl") || name.hasPrefix("substation-")
-                || name.hasPrefix("oremine")
-                || name == BuildingKind.park.tile || name == BuildingKind.solarPlant.tile || name == "shanty"
             Self.upload(
-                sprite.rgba, side: side, x: x, y: y, wraps: Self.repeatingTerrain.contains(name),
-                grass: hasGrassBackground ? grassPixels : [], to: texture)
+                sprite.rgba, side: side, x: x, y: y, wraps: Self.repeatingTerrain.contains(name), to: texture)
         }
         self.texture = texture
         self.origins = origins
@@ -95,18 +85,9 @@ struct MapAtlas {
     }
 
     private static func upload(
-        _ rgba: Data, side: Int, x: Int, y: Int, wraps: Bool, grass: [SIMD4<UInt8>], to texture: MTLTexture
+        _ rgba: Data, side: Int, x: Int, y: Int, wraps: Bool, to texture: MTLTexture
     ) {
         var pixels = Self.pixels(in: rgba)
-        let cell = Tiles.cellSide
-        if !grass.isEmpty {
-            // The atlas alpha channel masks the terrain tint. Match the repeated grass texture
-            // at the same cell coordinate, including on multi-cell sprites.
-            for index in pixels.indices {
-                let grassIndex = (index / side % cell) * cell + index % side % cell
-                if pixels[index] == grass[grassIndex] { pixels[index].w = 0 }
-            }
-        }
         var linear = pixels.map {
             SIMD4(linearChannel[Int($0.x)], linearChannel[Int($0.y)], linearChannel[Int($0.z)], Float($0.w))
         }
@@ -179,7 +160,6 @@ struct MapAtlas {
                 for x in 0..<width {
                     let index = (p.y + y) * side + p.x + x
                     cells[index].texel = base &+ SIMD2(UInt16(pixels * x), UInt16(pixels * y))
-                    cells[index].terrain = 0
                     cells[index].buildingOrigin = buildingOrigin
                     cells[index].overview = SIMD4(color.x, color.y, color.z, clients.rawValue)
                 }

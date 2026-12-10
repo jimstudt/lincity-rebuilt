@@ -5,7 +5,6 @@ using namespace metal;
 struct MapCell {
     ushort2 texel;
     ushort buildingOrigin;
-    uchar terrain;
     uchar route;
     uchar4 tint;
     uchar4 overview; // overview RGB and coverage client flags
@@ -59,10 +58,6 @@ static float4 artwork(texture2d<float> atlas, uint2 origin, float2 offset, float
     return atlas.sample(atlasSampler, (float2(origin) + local) / size, level(lod));
 }
 
-static float3 terrainTint(float3 rgb, float weight) {
-    return mix(rgb, float3(0.32f, 0.46f, 0.36f), 0.48f * weight);
-}
-
 fragment float4 mapFragment(MapVertex in [[stage_in]],
                             constant MapUniforms &frame [[buffer(0)]],
                             device const MapCell *cells [[buffer(1)]],
@@ -82,8 +77,7 @@ fragment float4 mapFragment(MapVertex in [[stage_in]],
     }
 
     float2 local = fract(point);
-    float4 sprite = artwork(atlas, uint2(cell.texel), local, footprint);
-    float3 rgb = terrainTint(sprite.rgb, cell.terrain ? 1.0f : 1.0f - sprite.a);
+    float3 rgb = artwork(atlas, uint2(cell.texel), local, footprint).rgb;
     if (any(tile == 0) || any(tile == frame.worldSide - 1)) rgb *= 0.43f;
     if (cell.tint.a) rgb = mix(rgb, tint, 0.57f);
     if (frame.grid) {
@@ -113,8 +107,8 @@ fragment float4 mapFragment(MapVertex in [[stage_in]],
     if (frame.ghost.z) {
         float2 offset = point - preview.xy;
         if (all(offset >= 0) && all(offset < preview.z)) {
-            float4 ghost = artwork(atlas, frame.ghost.xy, offset, footprint);
-            rgb = mix(rgb, terrainTint(ghost.rgb, 1.0f - ghost.a), 0.62f);
+            float3 ghost = artwork(atlas, frame.ghost.xy, offset, footprint).rgb;
+            rgb = mix(rgb, ghost, 0.62f);
             if (preview.w < 0) rgb = mix(rgb, color, 0.26f);
             if (edgeDistance(offset, float2(preview.z)) * frame.cellSize < 2) rgb = color;
         }
