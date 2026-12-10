@@ -88,22 +88,37 @@ struct InspectionActivityBar: View {
     }
 }
 
+enum InspectionInventorySection: String {
+    case inventory = "Inventory"
+    case inputs = "Inputs"
+    case outputs = "Outputs"
+}
+
 extension BuildingKind {
-    var inspectionInventory: [Commodity] {
+    var hiresForEachOperation: Bool {
         switch self {
-        case .track, .road, .rail, .market: Commodity.allCases
-        case .school, .university, .healthCentre, .fireStation, .cricketPitch: [.jobs, .goods]
-        case .coalMine, .coalPlant: [.jobs, .coal]
-        case .oreMine: [.ore]
-        case .landfill: [.waste]
-        case .recycling: [.ore, .waste]
-        case .lightIndustry: [.jobs, .goods, .ore, .steel]
-        case .heavyIndustry: [.coal, .ore, .steel]
-        case .pottery: [.jobs, .coal, .goods, .ore]
-        case .blacksmith: [.coal, .goods]
-        case .mill: [.food, .coal, .goods]
-        case .monument: [.jobs]
-        case .rocketPad: [.jobs, .goods, .steel]
+        case .farm, .blacksmith, .mill, .windmill, .solarPlant, .oreMine, .recycling, .heavyIndustry: true
+        default: false
+        }
+    }
+
+    var inspectionInventory: [(section: InspectionInventorySection, resources: [Commodity])] {
+        switch self {
+        case .track, .road, .rail, .market: [(.inventory, Commodity.allCases)]
+        case .school, .university, .healthCentre, .fireStation, .cricketPitch: [(.inputs, [.jobs, .goods])]
+        case .coalPlant: [(.inputs, [.jobs, .coal])]
+        case .coalMine: [(.inputs, [.jobs]), (.outputs, [.coal])]
+        case .farm, .windmill, .solarPlant: [(.inputs, [.jobs])]
+        case .oreMine: [(.inputs, [.jobs]), (.outputs, [.ore])]
+        case .landfill: [(.inventory, [.waste])]
+        case .recycling: [(.inputs, [.jobs, .waste]), (.outputs, [.ore])]
+        case .lightIndustry: [(.inputs, [.jobs, .ore, .steel]), (.outputs, [.goods])]
+        case .heavyIndustry: [(.inputs, [.jobs, .coal, .ore]), (.outputs, [.steel])]
+        case .pottery: [(.inputs, [.jobs, .coal, .ore]), (.outputs, [.goods])]
+        case .blacksmith: [(.inputs, [.jobs, .coal, .steel]), (.outputs, [.goods])]
+        case .mill: [(.inputs, [.jobs, .food, .coal]), (.outputs, [.goods])]
+        case .monument: [(.inputs, [.jobs])]
+        case .rocketPad: [(.inputs, [.jobs, .goods, .steel])]
         default: []
         }
     }

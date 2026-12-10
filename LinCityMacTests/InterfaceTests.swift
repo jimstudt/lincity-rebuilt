@@ -783,29 +783,40 @@ extension InterfaceTests {
         #expect(census.shanties == 1)
     }
 
-    @Test("The inspector reserves the same scrollbar width after panels expand")
+    @Test("Inspector content clears its permanent scrollbar before and after panels expand")
     func inspectorScrollbar() async throws {
         let game = Game(seed: 17)
         game.dashboards = []
         let window = NSWindow(
-            contentRect: CGRect(x: 0, y: 0, width: 285, height: 480),
+            contentRect: CGRect(x: 0, y: 0, width: 320, height: 480),
             styleMask: [.titled], backing: .buffered, defer: false)
         let host = NSHostingView(rootView: Inspector(game: game))
         window.contentView = host
         window.orderFront(nil)
         defer { window.orderOut(nil) }
 
-        func scrollView(in view: NSView) -> NSScrollView? {
-            (view as? NSScrollView) ?? view.subviews.lazy.compactMap { scrollView(in: $0) }.first
+        func find<View: NSView>(_ type: View.Type, in view: NSView) -> View? {
+            (view as? View) ?? view.subviews.lazy.compactMap { find(type, in: $0) }.first
         }
+
+        func expectScrollbarGap(in scroll: NSScrollView) throws {
+            let content = try #require(find(InspectorScroller.ScrollViewProbe.self, in: scroll))
+            let scrollbar = try #require(scroll.verticalScroller)
+            let contentEdge = content.convert(content.bounds, to: window.contentView).maxX
+            let scrollbarEdge = scrollbar.convert(scrollbar.bounds, to: window.contentView).minX
+            #expect(scrollbarEdge - contentEdge >= 5)
+        }
+
         try await Task.sleep(for: .milliseconds(250))
-        let scroll = try #require(scrollView(in: host))
+        let scroll = try #require(find(NSScrollView.self, in: host))
         #expect(scroll.scrollerStyle == .legacy)
         #expect(!scroll.autohidesScrollers)
         let width = scroll.contentSize.width
+        try expectScrollbarGap(in: scroll)
         game.dashboards = Dashboard.allCases
         try await Task.sleep(for: .milliseconds(250))
         #expect(scroll.contentSize.width == width)
+        try expectScrollbarGap(in: scroll)
     }
 
     @Test("The complete City Report renders with monthly and annual figures")
@@ -1017,7 +1028,7 @@ extension InterfaceTests {
         #expect(schoolActivity.title == "Activity Last Month")
         #expect(schoolActivity.value == "92%")
         #expect(schoolActivity.fraction == 0.92)
-        #expect(school.kind.inspectionInventory == [.jobs, .goods])
+        #expect(school.kind.inspectionInventory.flatMap(\.resources) == [.jobs, .goods])
 
         var farm = Building(.farm, at: site)
         farm.previousActivity = 600
@@ -1025,7 +1036,9 @@ extension InterfaceTests {
         #expect(farmActivity.title == "Activity Last Year" && farmActivity.value == "50%")
         farm.previousActivity = Simulation.daysPerYear
         #expect(InspectionActivity(farm)?.value == "100%")
-        #expect(farm.kind.inspectionInventory.isEmpty)
+        #expect(farm.kind.inspectionInventory.flatMap(\.resources) == [.jobs])
+        #expect(farm.kind.hiresForEachOperation)
+        #expect(!school.kind.hiresForEachOperation)
 
         var mill = Building(.mill, at: site)
         mill.previousActivity = Simulation.daysPerMonth
@@ -1087,8 +1100,36 @@ extension InterfaceTests {
         }
     }
 
+    @Test("Blacksmith steel availability matches what the forge can withdraw")
+    func blacksmithSteelAvailability() {
+        let game = Game(seed: 17)
+        let site = Position(20, 20)
+        game.city.world = World()
+        game.city.world.install(Building(.blacksmith, at: site))
+
+        func stockSteel(_ quantity: Int, at point: Position, in kind: BuildingKind) {
+            game.city.world.install(Building(kind, at: point))
+            game.city.world.buildings[point]?.inventory.steel = quantity
+        }
+
+        stockSteel(4, at: Position(11, 20), in: .market)
+        stockSteel(1, at: Position(20, 25), in: .market)
+        stockSteel(100, at: Position(30, 20), in: .market)
+        stockSteel(2, at: Position(19, 20), in: .track)
+        stockSteel(100, at: Position(19, 19), in: .track)
+
+        #expect(game.city.blacksmithSteelAvailable(at: site) == 5)
+        for remaining in (0..<5).reversed() {
+            let withdrawn = game.city.withdraw(.steel, amount: 1, at: site)
+            #expect(withdrawn)
+            #expect(game.city.blacksmithSteelAvailable(at: site) == remaining)
+        }
+        let withdrawn = game.city.withdraw(.steel, amount: 1, at: site)
+        #expect(!withdrawn)
+    }
+
     @Test("Inspection inventory has a steady height from empty to over capacity",
-          arguments: [BuildingKind.market, .track, .lightIndustry, .landfill])
+          arguments: [BuildingKind.market, .track, .lightIndustry, .landfill, .pottery, .blacksmith])
     func inventoryInspectionLayout(kind: BuildingKind) throws {
         let game = Game(seed: 17)
         let site = Position(20, 20)
@@ -1096,7 +1137,7 @@ extension InterfaceTests {
         game.city.world.install(Building(kind, at: site))
 
         func height(at width: CGFloat, stock: Int) throws -> Int {
-            for resource in kind.inspectionInventory {
+            for resource in kind.inspectionInventory.flatMap(\.resources) {
                 game.city.world.buildings[site]?.inventory[resource] = stock
             }
             let renderer = ImageRenderer(content: SiteDetails(game: game, point: site)

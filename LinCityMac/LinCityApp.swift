@@ -186,7 +186,7 @@ struct GameWindow: View {
             }.overlay { TileInspectionOverlay(game: game) }.clipped()
             if game.right {
                 Divider()
-                Inspector(game: game).frame(width: 285)
+                Inspector(game: game)
             }
         }
         .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minY } action: { contentTop = $0 }

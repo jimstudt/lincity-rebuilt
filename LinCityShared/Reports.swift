@@ -44,7 +44,15 @@ struct SiteDetails: View {
                         Label("Health", systemImage: coverage.contains(.health) ? "checkmark.circle.fill" : "minus.circle")
                         Label("Cricket", systemImage: coverage.contains(.cricket) ? "checkmark.circle.fill" : "minus.circle")
                     }.frame(maxWidth: .infinity, alignment: .leading)
-                    if let building { inventoryDetails(for: building) }
+                    if let building {
+                        inventoryDetails(for: building)
+                    } else if case .shanty(let origin) = cell.terrain {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Inputs").fontWeight(.semibold)
+                            availableJobs(at: origin)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    }
                 }
                 if building?.kind == .lightIndustry {
                     Divider()
@@ -154,32 +162,52 @@ struct SiteDetails: View {
     }
 
     @ViewBuilder private func inventoryDetails(for building: Building) -> some View {
-        let resources = building.kind.inspectionInventory
-        if !resources.isEmpty || building.trade != nil {
+        let sections = building.kind.inspectionInventory
+        if !sections.isEmpty || building.trade != nil {
             VStack(alignment: .leading, spacing: 4) {
-                if !resources.isEmpty {
-                    let capacity = building.kind.capacity
-                    // Saved inventories support stocks up to Int32.max, including over-capacity stock.
-                    Text(capacity == nil ? "Inventory" : "Inventory / capacity")
+                let capacity = building.kind.capacity
+                ForEach(sections.indices, id: \.self) { index in
+                    if index > 0 { Divider() }
+                    let section = sections[index]
+                    Text(capacity == nil ? section.section.rawValue : "Inventory / capacity")
                         .fontWeight(.semibold)
-                    ForEach(resources, id: \.self) { resource in
-                        let limit = capacity.map { " / " + $0[resource].formatted() } ?? ""
-                        singleLineDetail(Text(resource.rawValue.capitalized),
-                                         value: building.inventory[resource].formatted() + limit,
-                                         reserving: wideCount + limit)
+                    ForEach(section.resources, id: \.self) { resource in
+                        if resource == .jobs && building.kind.hiresForEachOperation {
+                            availableJobs(at: building.origin)
+                        } else {
+                            // The forge buys steel as it uses it, so show its reachable supply.
+                            let isForgeSteel = building.kind == .blacksmith && resource == .steel
+                            let stock = isForgeSteel ? city.blacksmithSteelAvailable(at: building.origin)
+                                : building.inventory[resource]
+                            let name = isForgeSteel ? "Steel available" : resource.rawValue.capitalized
+                            let limit = capacity.map { " / " + $0[resource].formatted() } ?? ""
+                            // Saved inventories can include over-capacity stock up to Int32.max.
+                            singleLineDetail(Text(name), value: stock.formatted() + limit, reserving: wideCount + limit)
+                        }
                     }
                 }
                 if let trade = building.trade {
-                    Text("Imports / exports").fontWeight(.semibold)
-                    ForEach(Commodity.portOptions, id: \.self) { resource in
-                        let imports = trade.current.imports[resource, default: 0].formatted()
-                        let exports = trade.current.exports[resource, default: 0].formatted()
-                        singleLineDetail(Text(resource.rawValue.capitalized), value: "\(imports) / \(exports)",
-                                         reserving: "\(wideCount) / \(wideCount)")
-                    }
+                    portTradeRows("Imports", amounts: trade.current.imports)
+                    Divider()
+                    portTradeRows("Exports", amounts: trade.current.exports)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    private func availableJobs(at origin: Position) -> some View {
+        singleLineDetail(Text("Jobs available"), value: city.jobsAvailable(at: origin).formatted(), reserving: wideCount)
+            .help("The largest single labor request nearby markets or adjacent transport can fill right now.")
+    }
+
+    private func portTradeRows(_ title: String, amounts: [Commodity: Int]) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(title).fontWeight(.semibold)
+            ForEach(Commodity.portOptions, id: \.self) { resource in
+                singleLineDetail(Text(resource.rawValue.capitalized),
+                                 value: amounts[resource, default: 0].formatted(), reserving: wideCount)
+            }
         }
     }
 
@@ -211,7 +239,13 @@ struct SiteDetails: View {
             if rocket.hasFlown { Text("Launched") }
         }
         if building.kind == .monument {
-            ProgressView("Construction", value: Double(building.inventory.jobs), total: 350_000)
+            let jobs = building.inventory.jobs
+            let constructionJobs = BuildingKind.monumentConstructionJobs
+            if jobs >= constructionJobs {
+                Text("Completed")
+            } else {
+                ProgressView("Construction", value: Double(jobs), total: Double(constructionJobs))
+            }
         }
         if let occupancy = HousingOccupancy(building), let band = city.starvationBand(at: building.origin) {
             let threshold = occupancy.threshold.formatted()

@@ -90,6 +90,37 @@ struct ResourceTests {
         #expect(city.accounts.taxableGoods == 10 && city.accounts.goodsUsed == 10)
     }
 
+    @Test("Available jobs matches the largest single withdrawal from local supply")
+    func availableJobs() {
+        var city = Simulation.clearing()
+        city.world.install(Building(.blacksmith, at: market))
+        let westMarket = market.offset(-9, 0)
+        let eastMarket = market.offset(5, 0)
+        let distantMarket = market.offset(10, 0)
+        let north = market.offset(0, -1)
+        let corner = market.offset(-1, -1)
+        for point in [westMarket, eastMarket, distantMarket] {
+            city.world.install(Building(.market, at: point))
+        }
+        for point in [link, north, corner] {
+            city.world.install(Building(.track, at: point))
+        }
+        city.world.buildings[westMarket]?.inventory.jobs = 53
+        city.world.buildings[eastMarket]?.inventory.jobs = 52
+        city.world.buildings[distantMarket]?.inventory.jobs = 2_000
+        city.world.buildings[link]?.inventory.jobs = 15
+        city.world.buildings[north]?.inventory.jobs = 19
+        city.world.buildings[corner]?.inventory.jobs = 100
+
+        #expect(city.jobsAvailable(at: market) == 35)
+        #expect(city.withdraw(.jobs, amount: 36, at: market) == false)
+        #expect(city.withdraw(.jobs, amount: 35, at: market) == true)
+        city.world.buildings[eastMarket]?.inventory.jobs = 50
+        #expect(city.jobsAvailable(at: market) == 34)
+        #expect(city.withdraw(.jobs, amount: 34, at: market) == true)
+        #expect(city.jobsAvailable(at: market) == 33)
+    }
+
     @Test("A21 · Edge transport combines stock atomically and skips corners")
     func transportFallback() throws {
         var city = Simulation.clearing()

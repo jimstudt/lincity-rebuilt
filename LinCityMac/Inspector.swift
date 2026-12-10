@@ -17,6 +17,9 @@ struct Inspector: View {
     @Environment(\.openWindow) private var openWindow
     let game: Game
 
+    // SwiftUI can lay out the document at full width even with the legacy AppKit scroller.
+    private static let scrollbarInset = NSScroller.scrollerWidth(for: .regular, scrollerStyle: .legacy) + 6
+
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             LabeledContent("Map layer") { LayerPicker(game: game) }
@@ -48,16 +51,20 @@ struct Inspector: View {
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.bottom, 16)
                 .background(InspectorScroller())
+                .padding(.trailing, Self.scrollbarInset)
+                .padding(.bottom, 16)
             }
             .scrollIndicators(.visible)
-        }.padding(14).background(.bar)
+        }
+        .padding(14)
+        .frame(width: 285 + Self.scrollbarInset)
+        .background(.bar)
     }
 }
 
 /// Reserve the AppKit scrollbar gutter even when every section fits.
-private struct InspectorScroller: NSViewRepresentable {
+struct InspectorScroller: NSViewRepresentable {
     func makeNSView(context: Context) -> ScrollViewProbe { ScrollViewProbe() }
 
     func updateNSView(_ view: ScrollViewProbe, context: Context) {

@@ -90,10 +90,50 @@ struct TransferCursors: Codable, Equatable, Sendable {
 }
 
 extension Simulation {
+    /// Steel the forge could draw in one-unit batches from nearby markets and adjacent transport.
+    public func blacksmithSteelAvailable(at origin: Position) -> Int {
+        guard world.buildings[origin]?.kind == .blacksmith else { return 0 }
+        let reserve = marketWithdrawalThreshold(for: .steel, amount: 1)
+        let marketSteel = world.markets.reduce(0) { total, market in
+            guard origin.isNear(market) else { return total }
+            return total + max(0, world.buildings[stockAt: market].steel - reserve)
+        }
+        return marketSteel + adjacentTransportStock(.steel, at: origin, side: BuildingKind.blacksmith.rules.side)
+    }
+
+    /// Largest single labor request this site could fill from current stocks.
+    public func jobsAvailable(at origin: Position) -> Int {
+        guard let side = transferSide(at: origin) else { return 0 }
+        let marketJobs = world.markets.reduce(0) { largest, market in
+            guard origin.isNear(market) else { return largest }
+            // A market must hold strictly more than floor(3 * requested / 2).
+            let stock = world.buildings[stockAt: market].jobs
+            return max(largest, (2 * stock - 1) / 3)
+        }
+        return max(marketJobs, adjacentTransportStock(.jobs, at: origin, side: side))
+    }
+
+    private func adjacentTransportStock(_ resource: Commodity, at origin: Position, side: Int) -> Int {
+        (0..<(4 * side)).reduce(0) { total, index in
+            let position = origin.perimeterPoint(index, side: side)
+            guard let link = world.buildings[position], link.kind.isTransport else { return total }
+            return total + link.inventory[resource]
+        }
+    }
+
+    private func transferSide(at origin: Position) -> Int? {
+        if world.shanties.contains(origin) { return 2 }
+        return world.buildings[origin]?.kind.rules.side
+    }
+
+    private func marketWithdrawalThreshold(for resource: Commodity, amount: Int) -> Int {
+        resource == .jobs ? 3 * amount / 2 : amount
+    }
+
     @discardableResult
     mutating func withdraw(_ resource: Commodity, amount: Int, at origin: Position) -> Bool {
         guard amount >= 0 else { return false }
-        let threshold = resource == .jobs ? 3 * amount / 2 : amount
+        let threshold = marketWithdrawalThreshold(for: resource, amount: amount)
         let market = world.markets.first {
             origin.isNear($0) && world.buildings[stockAt: $0][resource] > threshold
         }
@@ -133,14 +173,7 @@ extension Simulation {
     private mutating func transfer(_ resource: Commodity, amount: Int, at origin: Position, depositing: Bool)
         -> Bool
     {
-        let side: Int
-        if world.shanties.contains(origin) {
-            side = 2
-        } else if let building = world.buildings[origin] {
-            side = building.kind.rules.side
-        } else {
-            return false
-        }
+        guard let side = transferSide(at: origin) else { return false }
         let edgeCount = side * 4
         let start = (depositing ? cursors.deposits[side] : cursors.withdrawals[side]) ?? 0
         var remaining = amount

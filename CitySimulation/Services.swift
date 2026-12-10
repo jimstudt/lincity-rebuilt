@@ -18,6 +18,7 @@ private struct Service {
 }
 
 extension BuildingKind {
+    public static let monumentConstructionJobs = 350_000
     public static let monumentResearchTechnologyLimit = 400_000
 
     /// Coverage extends from origin − radius through origin + radius − 1.
@@ -129,8 +130,9 @@ extension Simulation {
                 if day % 100 <= universityIntake { research = 4 }
             }
         case .monument:
-            if stock.jobs < 350_000 && withdraw(.jobs, amount: 100, at: point) { stock.jobs += 100 }
-            if stock.jobs >= 350_000 && technology.level < BuildingKind.monumentResearchTechnologyLimit
+            let constructionJobs = BuildingKind.monumentConstructionJobs
+            if stock.jobs < constructionJobs && withdraw(.jobs, amount: 100, at: point) { stock.jobs += 100 }
+            if stock.jobs >= constructionJobs && technology.level < BuildingKind.monumentResearchTechnologyLimit
                 && day % 3 == 1
             {
                 if building.researchDelay > technology.level / 10_000 - 2 {
