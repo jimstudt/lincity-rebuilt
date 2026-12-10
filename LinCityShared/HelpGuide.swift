@@ -303,7 +303,7 @@ enum HelpTopic: String, CaseIterable {
         #if os(iOS)
         "Drag a building from the list for one placement. The outline floats above your finger. Select a tool to use it repeatedly. In Inspect, drag to pan and pinch to zoom."
         #else
-        "Drag from the sidebar to build once or click a tool to place repeatedly. Drag or scroll to pan, pinch to zoom and press Space to pause. Press I for Inspect, B for Bulldoze or Escape to cancel."
+        "Drag from the sidebar to build once or click a tool to place repeatedly. Hold Option and drag from an existing building or tile to place another of the same type. Drag or scroll to pan, pinch to zoom and press Space to pause. Press I for Inspect, B for Bulldoze or Escape to cancel."
         #endif
     }
 }
