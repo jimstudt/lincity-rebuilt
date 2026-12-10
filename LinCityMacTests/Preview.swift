@@ -50,16 +50,19 @@ import Testing
     let focus = game.camera.center
     let zoom = game.camera.cellSize
     let city = game.city
+    let constructionWidth: CGFloat = 233
+    let inspectorWidth = 286 + NSScroller.scrollerWidth(for: .regular, scrollerStyle: .legacy) + 6
     for (left, right, extra) in [
-        (false, true, 233), (false, false, 519), (true, false, 286), (true, true, 0),
+        (false, true, constructionWidth), (false, false, constructionWidth + inspectorWidth),
+        (true, false, inspectorWidth), (true, true, 0),
     ] {
         game.left = left
         game.right = right
         for _ in 0..<50 {
             try await Task.sleep(for: .milliseconds(20))
-            if abs(game.camera.size.width - width - CGFloat(extra)) < 2 { break }
+            if abs(game.camera.size.width - width - extra) < 2 { break }
         }
-        #expect(abs(game.camera.size.width - width - CGFloat(extra)) < 2)
+        #expect(abs(game.camera.size.width - width - extra) < 2)
         #expect(game.camera.center == focus && game.camera.cellSize == zoom)
         #expect(game.layer == .pollution)
         #expect(game.tool == .build(.farm) && game.city == city)

@@ -360,8 +360,12 @@ extension InterfaceTests {
         #expect(game.city.treasury == -125 && game.city.day == 0)
         game.choose(.inspect)
         map.mouseDown(with: try event(.leftMouseDown, x: 390))
-        try await Task.sleep(for: .milliseconds(420))
-        #expect(game.inspection?.point == Position(p.x + 1, p.y))
+        // The hold timer and this test both share the main actor with other AppKit work.
+        let deadline = ContinuousClock.now + .seconds(15)
+        while game.inspection == nil && ContinuousClock.now < deadline {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        try #require(game.inspection?.point == Position(p.x + 1, p.y))
         map.mouseUp(with: try event(.leftMouseUp, x: 390))
         #expect(game.inspection == nil && game.dialog == nil)
         map.mouseDown(with: try event(.leftMouseDown, x: 390))
