@@ -95,7 +95,9 @@ A saved session carries its base revision. New edits name that base as their par
 
 ### Device verification
 
-Enable the same iCloud container and CloudKit capability on the signed Mac and iPad host apps. On iPad, set the app’s `LinCityCloudContainer` Info.plist string to the provisioned container identifier. The Mac reads its signed entitlement directly. Builds without a configured container use local storage. Use the same development environment and private test account. Confirm the `CitySave` record type and asset field in the development schema before deploying the schema for distribution. Framework targets do not own the app entitlements.
+The Mac and iPad host targets share `LinCity.entitlements` and the CloudKit container `iCloud.com.lunarware.LinCity`. The Mac reads the signed entitlement. The iPad reads the matching `LinCityCloudContainer` entry in `AppInfo.plist`. Framework targets do not own the app entitlements.
+
+Use the same CloudKit environment and iCloud account when testing across devices. In Development, confirm a `CitySave` record can be written and read with its `snapshot` Asset field in a private zone. Deploy that schema to Production from CloudKit Console, then test a named save across signed TestFlight builds. Keep existing local-only saves separate and copy them into the account library only on the player’s request.
 
 Run [A28, A38–A42 and A83–A85](acceptance-scenarios.md) on the two devices. Check both transfer directions, sign-out, offline relaunch, a delayed acknowledgement, delivery while playing, both conflict choices and recovery from history. Repeat the pause, trade and map checks A44, A48, A51, A56 and A70. Compare day, map focus and the full validated snapshot at each handoff.
 

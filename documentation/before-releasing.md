@@ -11,3 +11,6 @@
 - [x] Publish [Classic.tar](https://github.com/jimstudt/lincity-rebuilt/releases/download/original-lincity-1.12.0/Classic.tar) on the same release and point the app and website to it.
 - [x] Verify that both release assets can be downloaded without a GitHub account, match the published files, and include the upstream copyright and license notices.
 - [x] Verify in the Mac and iPad apps that a player can install and use Classic tiles from the **Tile Set** menu.
+- [x] Verify that both signed apps use the shared CloudKit container and that Development can write and read a `CitySave` with a `snapshot` Asset.
+- [x] Deploy the CloudKit save schema to Production and verify a signed app can write and read a `CitySave` with a `snapshot` Asset.
+- [ ] Confirm a named save syncs between CloudKit-enabled Mac and iPad TestFlight builds under the same iCloud account.
