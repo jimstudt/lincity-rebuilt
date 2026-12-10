@@ -46,19 +46,76 @@ struct PowerTests {
         #expect(restored.power.grids[0].demand == 0)
     }
 
-    @Test("A provider shortage falls through without combining two grids")
+    @Test("A100 · Prefer the first grid that can cover a request on its own")
     func providerOrder() throws {
         var city = Simulation.clearing(technology: 200_000)
         try city.build(.windmill, at: wind)
         try city.build(.substation, at: station)
         city.power.grids[0].remaining = 4
         city.power.grids[1].remaining = 5
-        #expect(city.requestPower(9, at: station) == false)
-        #expect(city.power.grids.map(\.remaining) == [4, 5])
         #expect(city.requestPower(5, at: station) == true)
         #expect(city.power.grids.map(\.remaining) == [4, 0])
-        #expect(city.power.grids.map(\.demand) == [14, 14])
+        #expect(city.power.grids.map(\.demand) == [0, 5])
         #expect(city.power.delivered == [station: 5])
+    }
+
+    @Test("A100 · Split requests proportionally and round in provider order",
+          arguments: [(90, 30, 100, 75, 25), (5, 5, 7, 4, 3), (4, 5, 9, 4, 5)])
+    func sharedPower(example: (Int, Int, Int, Int, Int)) throws {
+        let (west, east, request, westShare, eastShare) = example
+        var city = Simulation.clearing(technology: 200_000)
+        try city.build(.windmill, at: wind)
+        try city.build(.substation, at: station)
+        city.power.grids[0].remaining = west
+        city.power.grids[1].remaining = east
+        #expect(city.requestPower(request, at: station) == true)
+        #expect(city.power.grids.map(\.remaining) == [west - westShare, east - eastShare])
+        #expect(city.power.grids.map(\.demand) == [westShare, eastShare])
+        #expect(city.power.delivered == [wind: westShare, station: eastShare])
+    }
+
+    @Test("A100 · Duplicate providers count once and insufficient supply stays untouched")
+    func sharedPowerShortage() throws {
+        let secondStation = station.offset(0, -4)
+        var city = Simulation.clearing(technology: 200_000)
+        try city.build(.windmill, at: wind)
+        try city.build(.substation, at: station)
+        try city.build(.substation, at: secondStation)
+        for y in 26...30 { try city.build(.powerLine, at: Position(29, y)) }
+        try #require(city.power.grids.count == 2)
+        city.power.grids[0].remaining = 30
+        city.power.grids[1].remaining = 60
+
+        #expect(city.requestPower(100, at: station) == false)
+        #expect(city.power.grids.map(\.remaining) == [30, 60])
+        #expect(city.power.grids.map(\.demand) == [33, 67])
+        #expect(city.power.delivered.isEmpty)
+
+        #expect(city.requestPower(90, at: station, excludingWindmills: true) == false)
+        #expect(city.power.grids.map(\.remaining) == [30, 60])
+        #expect(city.power.grids.map(\.demand) == [33, 157])
+        #expect(city.power.delivered.isEmpty)
+
+        #expect(city.requestPower(90, at: station) == true)
+        #expect(city.power.delivered == [wind: 30, station: 60])
+    }
+
+    @Test("A100 · Two early windmills can power a full HL residence")
+    func windmillsPowerFullHouse() throws {
+        let secondWind = station.offset(4, 0)
+        var city = Simulation.clearing(technology: 67_000)
+        try city.build(.windmill, at: wind)
+        try city.build(.windmill, at: secondWind)
+        try city.build(.residenceHL, at: station)
+        city.world.buildings[station]?.population = 200
+        city.world.buildings[station]?.isFed = true
+        city.power.grids[0].remaining = 480
+        city.power.grids[1].remaining = 480
+
+        city.updateResidence(at: station)
+
+        #expect(city.world.buildings[station]?.isPowered == true)
+        #expect(city.power.delivered == [wind: 315, secondWind: 315])
     }
 
     @Test("A23 · Losses precede demand and only a complete request debits the grid")

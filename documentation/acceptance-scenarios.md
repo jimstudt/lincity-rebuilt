@@ -237,6 +237,12 @@ Use a controlled clock starting at a day boundary. Count completed simulation st
 |---|---|---|
 | A97 · D27, U2 | Select Power Line or Park and drag diagonally, first mostly horizontally and then mostly vertically. Include a matching tile and an obstruction in separate trials. | The preview stays on one axis. Matching tiles are free, the obstruction stops the line, and confirming charges only new tiles. Power lines join the grid after placement. |
 
+## Shared power requests
+
+| ID | Procedure | Required result |
+|---|---|---|
+| A100 · D30 | Request 100 power when eligible grids have 90 and 30 remaining. Repeat with one grid able to supply all 100, with two providers on the same grid, and with too little total power. Test a full HL in reach of two 480-output wooden windmills. | The split is 75 and 25. Use a single grid when possible, count shared grids once, and preserve remaining supply if a request fails. A full HL can draw 315 units from each windmill for its basic demand. |
+
 ## Decisions before treating results as binding
 
-Review the overlay rate and allocation across grids (B4). Record agreed changes in the [decision log](decisions.md) and update the affected cases. For disputed behavior, compare the smallest reproducible case against a runnable reference build before changing the baseline.
+Review the overlay rate (B4). Record agreed changes in the [decision log](decisions.md) and update the affected cases. For disputed behavior, compare the smallest reproducible case against a runnable reference build before changing the baseline.

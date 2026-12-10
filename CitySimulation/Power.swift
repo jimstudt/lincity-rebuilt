@@ -165,15 +165,48 @@ extension Simulation {
 
     mutating func requestPower(_ amount: Int, at point: Position, excludingWindmills: Bool = false) -> Bool {
         guard amount >= 0 else { return false }
+        var seen = Set<Int>()
+        var sources: [(provider: Position, index: Int, available: Int)] = []
         for provider in world.providers where point.isNear(provider) {
             if excludingWindmills && world.buildings[provider]?.kind == .windmill { continue }
-            guard let index = power.membership[provider] else { continue }
-            if power.grids[index].request(amount) {
+            guard let index = power.membership[provider], seen.insert(index).inserted else { continue }
+            let available = power.grids[index].remaining
+            if available >= amount {
+                _ = power.grids[index].request(amount)
                 power.delivered[provider, default: 0] += amount
                 return true
             }
+            sources.append((provider, index, available))
         }
-        return false
+        guard let first = sources.first else { return false }
+        let total = sources.reduce(0) { $0 + $1.available }
+        guard total > 0 else {
+            power.grids[first.index].demand += amount
+            return false
+        }
+
+        // Assign whole units by largest remainder, with provider order breaking ties.
+        let portions = sources.map { source in (amount * source.available).quotientAndRemainder(dividingBy: total) }
+        var shares = portions.map(\.quotient)
+        let leftover = amount - shares.reduce(0, +)
+        let priority = portions.indices.sorted { lhs, rhs in
+            let left = portions[lhs].remainder
+            let right = portions[rhs].remainder
+            return left == right ? lhs < rhs : left > right
+        }
+        for index in priority.prefix(leftover) { shares[index] += 1 }
+
+        let served = total >= amount
+        for (source, share) in zip(sources, shares) where share > 0 {
+            if served {
+                _ = power.grids[source.index].request(share)
+                power.delivered[source.provider, default: 0] += share
+            } else {
+                // Count unmet demand once, without using any of the remaining supply.
+                power.grids[source.index].demand += share
+            }
+        }
+        return served
     }
 
     mutating func generatePower(at origin: Position) {

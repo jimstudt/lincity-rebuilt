@@ -196,3 +196,11 @@ The original pottery help describes the lower kiln as a sign of full production.
 LinCity 1.12.0 gave a four-job unpowered farm 34 food per day, below the 47 from a one-job farm. Give the four-job case the same 30-food baseline as the one-job case, bringing its harvest to 64. This makes greater staffing increase the unpowered harvest at every crew size.
 
 [Production B5](buildings-and-resources.md#b5--production-and-services) · [A99](acceptance-scenarios.md#construction-and-supply) · Reference `engine.c` function `do_organic_farm`.
+
+### D30 · Share large power requests across reachable grids
+
+LinCity 1.12.0 requires one grid to fill an entire power request. At 200 residents an HL home needs 630 power for basic service, more than most early wooden windmills can supply. Nearby windmills can each have power left while the home goes without it.
+
+Keep the first eligible grid that can cover the whole request. If none qualifies, count each reachable grid once and draw the same fraction of its remaining supply from each if their combined supply is sufficient. A request for 100 with 90 and 30 available uses 75 and 25. Allocate whole units by largest remainder, using provider order to break ties. If the combined supply falls short, record demand once across the eligible grids without drawing power. Industry still needs access through a substation.
+
+[Electricity B4](buildings-and-resources.md#b4--electricity) · [A100](acceptance-scenarios.md#shared-power-requests) · Reference `power.c` function `get_power`.
