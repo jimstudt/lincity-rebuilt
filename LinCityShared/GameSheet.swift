@@ -18,7 +18,13 @@ struct GameSheet: View {
         return port ? .building(.port) : .topic(.marketTrade)
     }
 
-    @State private var choice: CityRevision?
+    private enum LibraryChoice {
+        case open(CityRevision)
+        case delete(CityRevision, earlierVersions: Set<UUID>? = nil)
+    }
+
+    @State private var choice: LibraryChoice?
+    @State private var expandedHistory: Set<UUID> = []
 
     var title: String {
         switch dialog {
@@ -201,15 +207,48 @@ struct GameSheet: View {
         if let status = game.status {
             if let error = status.syncError { Text(error).foregroundStyle(.orange) }
             if let warning = status.localWarnings.first { Text(warning).foregroundStyle(.orange) }
-            if let choice {
-                Text("Keep your progress in “\(game.session.name)” before opening “\(choice.name)”?")
+            if case .open(let revision) = choice {
+                let days = game.unsavedDays
+                let date = game.lastSavedDay.cityDate
+                Text("Open “\(revision.name)” at \(revision.day.cityDate)?")
                     .font(.headline)
-                Text("Discarding progress leaves the named saves unchanged.")
+                if days == 1 {
+                    Text("If you don’t save, “\(game.session.name)” will lose 1 game day of progress since \(date).")
+                } else if days > 1 {
+                    Text("If you don’t save, “\(game.session.name)” will lose \(days.formatted()) game days of progress since \(date).")
+                } else {
+                    Text("If you don’t save, changes to “\(game.session.name)” on \(date) will be lost.")
+                }
                 HStack {
                     Button("Cancel") { game.dismiss() }.keyboardShortcut(.cancelAction)
-                    Button("Discard Progress", role: .destructive) { Task { await game.open(choice.id) } }
-                    Button(game.session.revision == nil ? "Save and Open" : "Update Save and Open") {
-                        Task { await game.save(name: game.session.name, thenOpen: choice.id) }
+                    Button("Discard Progress", role: .destructive) { Task { await game.open(revision.id) } }
+                    let hasSave = game.session.revision.map { !status.deletedCities.contains($0.cityID) } ?? false
+                    Button(hasSave ? "Update Save and Open" : "Save and Open") {
+                        Task { await game.save(name: game.session.name, thenOpen: revision.id) }
+                    }
+                }
+            } else if case .delete(let revision, let earlierVersions) = choice {
+                if earlierVersions != nil {
+                    Text("Delete earlier versions of “\(revision.name)”?").font(.headline)
+                    Text("Current saved versions will be kept. Earlier versions shown in this list will be removed from Saved Cities.")
+                    if !status.isLocalOnly {
+                        Text("This change syncs to your other devices.")
+                    }
+                } else if status.isLocalOnly {
+                    Text("Delete saved city “\(revision.name)”?").font(.headline)
+                    Text("All saved versions of this city will be removed from Saved Cities on this device.")
+                } else {
+                    Text("Delete saved city “\(revision.name)”?").font(.headline)
+                    Text("All saved versions of this city will be removed from Saved Cities on devices that sync with this iCloud account.")
+                }
+                HStack {
+                    Button("Cancel", role: .cancel) { choice = nil }.keyboardShortcut(.cancelAction)
+                    Button(earlierVersions == nil ? "Delete City" : "Delete Earlier Versions", role: .destructive) {
+                        Task {
+                            if await game.deleteCitySaves(revision.cityID, earlierVersions: earlierVersions) {
+                                choice = nil
+                            }
+                        }
                     }
                 }
             } else if status.current.isEmpty {
@@ -226,7 +265,7 @@ struct GameSheet: View {
                                 Text("Conflicting versions · choose one or decide later").font(.headline)
                             }
                             ForEach(versions) { version in
-                                revisionRow(version, status)
+                                revisionRow(version, status, canDelete: version.id == versions.first?.id)
                                 if let other = versions.first(where: { $0.id != version.id }) {
                                     HStack {
                                         Button("Continue this version") {
@@ -236,11 +275,8 @@ struct GameSheet: View {
                                     }
                                 }
                             }
-                            DisclosureGroup("Earlier versions") {
-                                ForEach(game.history.filter { $0.cityID == id && !versions.contains($0) }) {
-                                    previous in
-                                    revisionRow(previous, status)
-                                }
+                            if let current = versions.first {
+                                earlierVersions(for: current, currentVersions: versions, status: status)
                             }
                             Divider()
                         }
@@ -262,7 +298,34 @@ struct GameSheet: View {
         }
     }
 
-    func revisionRow(_ r: CityRevision, _ state: LibraryState) -> some View {
+    @ViewBuilder
+    private func earlierVersions(for current: CityRevision, currentVersions: [CityRevision], status: LibraryState) -> some View {
+        let earlier = game.history.filter {
+            $0.cityID == current.cityID && !currentVersions.contains($0) && !status.deletedRevisions.contains($0.id)
+        }
+        if !earlier.isEmpty {
+            let isExpanded = expandedHistory.contains(current.cityID)
+            Button {
+                if isExpanded { expandedHistory.remove(current.cityID) }
+                else { expandedHistory.insert(current.cityID) }
+            } label: {
+                Label("Earlier Versions", systemImage: isExpanded ? "chevron.down" : "chevron.right")
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityValue(isExpanded ? "Expanded" : "Collapsed")
+            .accessibilityIdentifier("savedCity.earlierVersions")
+            if isExpanded {
+                ForEach(earlier) { revisionRow($0, status) }
+                Button("Delete Earlier Versions…", systemImage: "trash", role: .destructive) {
+                    choice = .delete(current, earlierVersions: Set(earlier.map(\.id)))
+                }
+            }
+        }
+    }
+
+    func revisionRow(_ r: CityRevision, _ state: LibraryState, canDelete: Bool = false) -> some View {
         let label =
             switch state.status(of: r) {
             case .localOnly: "On this device"
@@ -279,10 +342,16 @@ struct GameSheet: View {
             Text(label).foregroundStyle(.secondary)
             Button("Open") {
                 if game.hasProgress {
-                    choice = r
+                    choice = .open(r)
                 } else {
                     Task { await game.open(r.id) }
                 }
+            }
+            if canDelete {
+                Button("Delete saved city", systemImage: "trash") { choice = .delete(r) }
+                    .labelStyle(.iconOnly)
+                    .help("Delete all saved versions of \(r.name)")
+                    .accessibilityIdentifier("savedCity.delete")
             }
         }
     }

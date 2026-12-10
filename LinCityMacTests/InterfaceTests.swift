@@ -659,6 +659,29 @@ extension InterfaceTests {
 }
 
 extension InterfaceTests {
+    @Test("Elapsed days use the first day, then the named save date, across autosave and restore")
+    func unsavedDays() async throws {
+        let root = URL.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let url = root.appending(path: "Resume.plist")
+        let game = Game(seed: 17, resumeURL: url)
+        game.library = try CityLibrary.local(root: root, device: "Test")
+        #expect(game.lastSavedDay == 0 && game.unsavedDays == 0)
+        game.togglePause()
+        game.city.step()
+        #expect(game.unsavedDays == 1)
+        game.present(.save)
+        await game.save(name: "Harbor")
+        #expect(game.lastSavedDay == 1 && game.unsavedDays == 0)
+        game.city.step()
+        game.city.step()
+        game.autosave()
+        let restored = Game(resumeURL: url)
+        #expect(restored.lastSavedDay == 1 && restored.unsavedDays == 2)
+        restored.replace(with: CitySession(name: "New City", city: Simulation(seed: 42, start: .village)))
+        #expect(restored.lastSavedDay == 0 && restored.unsavedDays == 0)
+    }
+
     @Test("An unavailable named save cannot silently discard the active city")
     func unavailableSavePoint() async throws {
         let root = URL.temporaryDirectory.appending(path: UUID().uuidString)

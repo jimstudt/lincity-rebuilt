@@ -1,6 +1,11 @@
 import CryptoKit
 import Foundation
 
+struct SaveDeletions: Codable, Equatable, Sendable {
+    var cities: Set<UUID> = []
+    var revisions: Set<UUID> = []
+}
+
 /// Only the owning library actor mutates the archive. Each file is immutable after its first write.
 struct SaveArchive {
     let directory: URL
@@ -9,10 +14,24 @@ struct SaveArchive {
     private(set) var pending: [UUID] = []
     private(set) var files: [UUID: UUID] = [:]
     private(set) var warnings: [String] = []
+    private(set) var deletions = SaveDeletions()
+
+    private var deletionsFile: URL { directory.appending(path: "DeletedCities.plist") }
 
     init(root: URL, account: String) throws {
         directory = root.appending(path: Self.scope(account), directoryHint: .isDirectory)
         let manager = FileManager.default
+        do {
+            let data = try Data(contentsOf: deletionsFile)
+            let decoder = PropertyListDecoder()
+            if let saved = try? decoder.decode(SaveDeletions.self, from: data) {
+                deletions = saved
+            } else {
+                deletions.cities = try decoder.decode(Set<UUID>.self, from: data)
+            }
+        } catch CocoaError.fileReadNoSuchFile {
+            // Libraries created before deletion support have no markers yet.
+        }
         var candidates: [UUID: [CityRevision]] = [:]
         var queued = Set<UUID>()
         for folder in ["Synced", "Pending"] {
@@ -68,6 +87,23 @@ struct SaveArchive {
 
     func ready(_ entries: [CityRevision]) -> Bool {
         entries.allSatisfy { entry in entry.parents.allSatisfy { revisions[$0] != nil } }
+    }
+
+    // Keep this revision playable until its successor arrives from sync.
+    func isDeleted(_ revision: CityRevision) -> Bool {
+        deletions.cities.contains(revision.cityID)
+            || (deletions.revisions.contains(revision.id) && !heads.contains(revision.id))
+    }
+
+    // Keep revisions on disk because descendants still refer to their parents.
+    mutating func markDeleted(_ incoming: SaveDeletions) throws {
+        let updated = SaveDeletions(
+            cities: deletions.cities.union(incoming.cities),
+            revisions: deletions.revisions.union(incoming.revisions))
+        guard updated != deletions else { return }
+        let data = try PropertyListEncoder().encode(updated)
+        try data.write(to: deletionsFile, options: .atomic)
+        deletions = updated
     }
 
     private mutating func index(_ entries: [CityRevision], pending isPending: Bool) throws {

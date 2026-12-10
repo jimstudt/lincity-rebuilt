@@ -695,6 +695,36 @@ extension PadInterfaceTests {
 }
 
 extension PadInterfaceTests {
+    @MainActor func testEarlierVersionsDisclosureAndDeletion() {
+        continueAfterFailure = false
+        let app = launchCity()
+        let menu = app.buttons["City menu"]
+        XCTAssertTrue(menu.waitForExistence(timeout: 12))
+        for _ in 0..<2 {
+            menu.tap()
+            app.buttons["Save City"].tap()
+            app.buttons["Save"].tap()
+            XCTAssertTrue(menu.waitForExistence(timeout: 5))
+        }
+
+        menu.tap()
+        app.buttons["Saved Cities"].tap()
+        let earlier = app.buttons["savedCity.earlierVersions"]
+        XCTAssertTrue(earlier.waitForExistence(timeout: 5))
+        // Hit the label area, well to the right of the disclosure arrow.
+        earlier.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 70, dy: 22)).tap()
+        let delete = app.buttons["Delete Earlier Versions…"]
+        XCTAssertTrue(delete.waitForExistence(timeout: 5))
+        delete.tap()
+        app.buttons["Cancel"].tap()
+        XCTAssertTrue(delete.waitForExistence(timeout: 5))
+        delete.tap()
+        app.buttons["Delete Earlier Versions"].tap()
+        XCTAssertTrue(app.buttons["Open"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.buttons.matching(identifier: "Open").count, 1)
+        XCTAssertFalse(earlier.exists)
+    }
+
     @MainActor func testOpenProgressPrompt() throws {
         continueAfterFailure = false
         let app = launchCity()

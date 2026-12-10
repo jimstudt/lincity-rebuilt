@@ -7,6 +7,7 @@ import Testing
 private actor TestCloud: SaveCloud {
     var account = "owner"
     var records: [UUID: Data] = [:]
+    var deletions = SaveDeletions()
     var unavailable = false
     var interruptAfterUpload = false
     var writes = 0
@@ -21,9 +22,15 @@ private actor TestCloud: SaveCloud {
         if unavailable { throw URLError(.notConnectedToInternet) }
     }
 
-    func inventory(account: String) throws -> Set<UUID> {
+    func inventory(account: String) throws -> CloudInventory {
         try check(account)
-        return Set(records.keys)
+        return CloudInventory(revisions: Set(records.keys), deletions: deletions)
+    }
+
+    func markDeleted(_ markers: SaveDeletions, account: String) throws {
+        try check(account)
+        deletions.cities.formUnion(markers.cities)
+        deletions.revisions.formUnion(markers.revisions)
     }
 
     func download(_ id: UUID, account: String) throws -> Data {
@@ -66,6 +73,66 @@ private final class Devices: Sendable {
 
 struct StorageTests {
     private let site = Position(20, 20)
+
+    @Test("An offline deletion survives restart and hides earlier versions and concurrent saves on other devices")
+    func deleteCity() async throws {
+        let devices = Devices()
+        var playing = try await devices.transfer(devices.initial)
+        let first = try #require(playing.revision)
+        let mac = try devices.library("Mac")
+        let pad = try devices.library("iPad")
+        playing.city.step()
+        let updated = try await mac.save(playing)
+        let second = try #require(updated.revision)
+        await devices.cloud.setOffline(true)
+        try await pad.delete(first.cityID)
+        let restarted = try devices.library("iPad")
+        #expect(await restarted.state.current.isEmpty)
+        #expect(await restarted.history(of: first.cityID).isEmpty)
+        await #expect(throws: SaveError.missingRevision) { try await restarted.open(first.id) }
+        await devices.cloud.setOffline(false)
+        await mac.synchronize()
+        await restarted.synchronize()
+        await mac.synchronize()
+        #expect(await restarted.state.current.isEmpty)
+        #expect(await mac.state.current.isEmpty)
+        await #expect(throws: SaveError.missingRevision) { try await mac.open(second.id) }
+        let replacement = try await mac.save(updated)
+        #expect(replacement.revision?.cityID != first.cityID)
+        #expect(replacement.revision?.parents.isEmpty == true)
+        #expect(replacement.city == playing.city)
+    }
+
+    @Test("Deleting earlier versions syncs across devices while preserving all current branches")
+    func deleteEarlierVersions() async throws {
+        let devices = Devices()
+        let original = try await devices.transfer(devices.initial)
+        let first = try #require(original.revision)
+        let mac = try devices.library("Mac")
+        let pad = try devices.library("iPad")
+        let macVersion = try #require(try await mac.save(original).revision)
+        let padVersion = try #require(try await pad.save(original).revision)
+        await pad.synchronize()
+        await mac.synchronize()
+
+        await #expect(throws: SaveError.staleConflict) {
+            try await mac.deleteEarlierVersions(of: first.cityID, revisions: [first.id, macVersion.id])
+        }
+        #expect(try await mac.open(first.id).city == original.city)
+        await devices.cloud.setOffline(true)
+        try await mac.deleteEarlierVersions(of: first.cityID, revisions: [first.id])
+        let restarted = try devices.library("Mac")
+        await #expect(throws: SaveError.missingRevision) { try await restarted.open(first.id) }
+        #expect(Set(await restarted.history(of: first.cityID).map(\.id)) == [macVersion.id, padVersion.id])
+
+        await devices.cloud.setOffline(false)
+        await restarted.synchronize()
+        await pad.synchronize()
+        await #expect(throws: SaveError.missingRevision) { try await pad.open(first.id) }
+        #expect(try await pad.open(macVersion.id).city == original.city)
+        #expect(try await pad.open(padVersion.id).city == original.city)
+        #expect(Set(await pad.state.current[first.cityID, default: []].map(\.id)) == [macVersion.id, padVersion.id])
+    }
 
     @Test("A28, A38, A40 · Offline rename and progress survive restart and a lost upload acknowledgement")
     func roundTrip() async throws {

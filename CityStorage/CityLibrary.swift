@@ -1,9 +1,15 @@
 import Foundation
 
+struct CloudInventory: Sendable {
+    var revisions: Set<UUID> = []
+    var deletions = SaveDeletions()
+}
+
 protocol SaveCloud: Sendable {
-    func inventory(account: String) async throws -> Set<UUID>
+    func inventory(account: String) async throws -> CloudInventory
     func download(_ id: UUID, account: String) async throws -> Data
     func upload(_ id: UUID, from file: URL, account: String) async throws
+    func markDeleted(_ deletions: SaveDeletions, account: String) async throws
 }
 
 public enum SyncStatus: Equatable, Sendable {
@@ -14,6 +20,8 @@ public enum SyncStatus: Equatable, Sendable {
 public struct LibraryState: Sendable {
     /// More than one current revision for the same city is an unresolved choice.
     public let current: [UUID: [CityRevision]]
+    public let deletedCities: Set<UUID>
+    public let deletedRevisions: Set<UUID>
     public let pending: Set<UUID>
     public let isLocalOnly: Bool
     public let syncError: String?
@@ -63,12 +71,16 @@ public actor CityLibrary {
     }
 
     public var state: LibraryState {
-        let heads = archive.heads.compactMap { archive.revisions[$0] }.sorted {
+        let heads = archive.heads.compactMap { archive.revisions[$0] }.filter {
+            !archive.deletions.cities.contains($0.cityID)
+        }.sorted {
             $0.id.uuidString < $1.id.uuidString
         }
         let queued = Set(archive.pending)
         return LibraryState(
             current: Dictionary(grouping: heads, by: \.cityID),
+            deletedCities: archive.deletions.cities,
+            deletedRevisions: archive.deletions.revisions,
             pending: cloud == nil
                 ? [] : Set(archive.files.compactMap { queued.contains($0.value) ? $0.key : nil }),
             isLocalOnly: cloud == nil, syncError: syncError, localWarnings: archive.warnings)
@@ -92,17 +104,51 @@ public actor CityLibrary {
     }
 
     public func history(of city: UUID) -> [CityRevision] {
-        archive.revisions.values.filter { $0.cityID == city }.sorted { $0.savedAt > $1.savedAt }
+        archive.revisions.values.filter { $0.cityID == city && !archive.isDeleted($0) }
+            .sorted { $0.savedAt > $1.savedAt }
     }
 
-    public func open(_ revision: UUID) throws -> CitySession { try archive.open(revision) }
+    public func open(_ revision: UUID) throws -> CitySession {
+        guard let city = archive.revisions[revision], !archive.isDeleted(city) else {
+            throw SaveError.missingRevision
+        }
+        return try archive.open(revision)
+    }
+
+    public func delete(_ city: UUID) throws {
+        if archive.deletions.cities.contains(city) { return }
+        guard archive.revisions.values.contains(where: { $0.cityID == city }) else {
+            throw SaveError.missingRevision
+        }
+        try delete(SaveDeletions(cities: [city]))
+    }
+
+    public func deleteEarlierVersions(of city: UUID, revisions: Set<UUID>) throws {
+        guard revisions.allSatisfy({ archive.revisions[$0]?.cityID == city && !archive.heads.contains($0) }) else {
+            throw SaveError.staleConflict
+        }
+        try delete(SaveDeletions(revisions: revisions))
+    }
+
+    private func delete(_ deletions: SaveDeletions) throws {
+        try archive.markDeleted(deletions)
+        publish()
+        wake?.yield()
+    }
 
     /// Saving an older open session makes a sibling of any incoming edits.
     public func save(_ session: CitySession) throws -> CitySession {
-        if let base = session.revision, archive.revisions[base.id] != base { throw SaveError.missingRevision }
-        let city = try SavedCity(session, device: device, parents: session.revision.map { [$0.id] } ?? [])
-        try commit([city])
         var saved = session
+        if let base = saved.revision {
+            if archive.deletions.cities.contains(base.cityID) {
+                // A city can still be running when its named save is deleted.
+                saved.revision = nil
+            } else if archive.revisions[base.id] != base {
+                throw SaveError.missingRevision
+            }
+        }
+        let city = try SavedCity(saved, device: device, parents: saved.revision.map { [$0.id] } ?? [])
+        try commit([city])
         saved.name = city.revision.name
         saved.revision = city.revision
         return saved
@@ -167,12 +213,19 @@ public actor CityLibrary {
         }
         do {
             let remote = try await cloud.inventory(account: account)
+            try archive.markDeleted(remote.deletions)
+            let unsynced = SaveDeletions(
+                cities: archive.deletions.cities.subtracting(remote.deletions.cities),
+                revisions: archive.deletions.revisions.subtracting(remote.deletions.revisions))
+            if unsynced != SaveDeletions() {
+                try await cloud.markDeleted(unsynced, account: account)
+            }
             for id in archive.pending {
                 try Task.checkCancellation()
                 let file = archive.url(for: id, pending: true)
                 let data = try Data(contentsOf: file)
                 _ = try SaveTransaction.decode(data, expectedID: id)
-                if remote.contains(id) {
+                if remote.revisions.contains(id) {
                     // The server may have accepted this write just before the previous process exited.
                     guard try await cloud.download(id, account: account) == data else {
                         throw SaveError.invalidSave
@@ -182,7 +235,7 @@ public actor CityLibrary {
                 }
                 try archive.acknowledge(id)
             }
-            try await receive(remote.subtracting(archive.files.values), from: cloud)
+            try await receive(remote.revisions.subtracting(archive.files.values), from: cloud)
             syncError = nil
         } catch {
             syncError = error.localizedDescription

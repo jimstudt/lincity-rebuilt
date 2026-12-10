@@ -141,8 +141,12 @@ struct Notice: Identifiable, Codable {
         var selectedGroup: String?
     #endif
 
-    // Compare committed state only. Opening the library itself suspends the clock.
+    var lastSavedDay: Int { session.revision?.day ?? 0 }
+    var unsavedDays: Int { max(0, city.day - lastSavedDay) }
+
+    // Keep protecting construction and other changes made while paused.
     var hasProgress: Bool {
+        if unsavedDays > 0 { return true }
         guard let savedCity, let snapshot = try? SimulationSnapshot(city) else { return true }
         return snapshot.simulation != savedCity
     }
@@ -698,5 +702,24 @@ struct Notice: Identifiable, Codable {
         working = true
         defer { working = false }
         do { replace(with: try await library.open(id)) } catch { message = error.localizedDescription }
+    }
+
+    func deleteCitySaves(_ id: UUID, earlierVersions: Set<UUID>? = nil) async -> Bool {
+        guard let library, !working else { return false }
+        working = true
+        defer { working = false }
+        do {
+            if let earlierVersions {
+                try await library.deleteEarlierVersions(of: id, revisions: earlierVersions)
+            } else {
+                try await library.delete(id)
+            }
+            status = await library.state
+            message = nil
+            return true
+        } catch {
+            message = error.localizedDescription
+            return false
+        }
     }
 }
