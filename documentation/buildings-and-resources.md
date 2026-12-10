@@ -107,7 +107,7 @@ Retain stock, activity and progress per building. Use the named routines in `eng
 | System | Behavior to preserve | Source function |
 |---|---|---|
 | Residences | Six classes consume food and power, supply jobs and purchase goods. See [S3](simulation.md). | `do_residence` |
-| Farms | First request one job. If unavailable offer 30 food. With 13 more jobs offer 137 unpowered or 550 plus the construction-tech bonus powered. Preserve smaller workforce branches and job returns when delivery fails. | `do_organic_farm` |
+| Farms | First request one job. If unavailable offer 30 food. With 13 more jobs offer 137 unpowered or 550 plus the construction-tech bonus powered. Unpowered farms with one or four total jobs offer 47 or 64 food, respectively. The four-job harvest includes the 30-food baseline (D29). Return the extra jobs if delivery fails. | `do_organic_farm` |
 | Construction technology | Store the level at construction for farms, solar, wind, coal plants and recycling. Farm bonus is integer 550 × build level / 1,000,000. Generator capacity scales from base to twice base at 100%. | `place_item`, `update_tech_dep` |
 | Mines | Use labor to extract finite reserves and load transport. Coal searches nearby deposits. One successful ore dig consumes one reserve unit for 5,000 ore. Exhaustion can convert the mine to water. | `do_coalmine`, `do_oremine` |
 | Communes | Offer two coal and six ore, seek 20 waste, offer two steel every tenth day and track prolonged inactivity. | `do_commune` |

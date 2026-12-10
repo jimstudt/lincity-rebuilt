@@ -181,9 +181,9 @@ struct ProductionTests {
         #expect(city.accounts.taxableJobs == 14)
     }
 
-    @Test("Farm shortages select smaller crews and failed deliveries return the extra workers")
+    @Test("A99 · Unpowered farm output rises with crew size and failed deliveries return extra workers")
     func smallCrews() throws {
-        for (jobs, output) in [(0, 30), (2, 47), (6, 34), (21, 137)] {
+        for (jobs, output) in [(0, 30), (2, 47), (6, 64), (21, 137)] {
             var city = Simulation.clearing()
             try city.build(.farm, at: site)
             try city.build(.market, at: market)

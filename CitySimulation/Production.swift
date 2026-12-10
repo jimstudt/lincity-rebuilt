@@ -23,6 +23,7 @@ extension Simulation {
     mutating func updateFarm(at point: Position) {
         guard var farm = world.buildings[point] else { return }
         farm.isPowered = false
+        let baseline = 30
         if withdraw(.jobs, amount: 1, at: point) {
             let crew: Int
             if withdraw(.jobs, amount: 13, at: point) {
@@ -37,8 +38,8 @@ extension Simulation {
             let output: Int
             switch crew {
             case 13: output = farm.isPowered ? farm.fullCrewPoweredFarmOutput : 137
-            case 3: output = farm.isPowered ? 550 + farm.farmBonus / 4 : 34
-            default: output = farm.isPowered ? 550 + farm.farmBonus / 8 : 47
+            case 3: output = farm.isPowered ? 550 + farm.farmBonus / 4 : baseline + 34
+            default: output = farm.isPowered ? 550 + farm.farmBonus / 8 : baseline + 17
             }
             if deposit(.food, amount: output, at: point) {
                 farm.activity += 1
@@ -47,7 +48,7 @@ extension Simulation {
             }
             if farm.isPowered && day.isMultiple(of: 128) { withdraw(.waste, amount: 768, at: point) }
         } else {
-            deposit(.food, amount: 30, at: point)
+            deposit(.food, amount: baseline, at: point)
         }
         farm.finishPeriod(on: day, length: Self.daysPerYear)
         world.buildings[point] = farm

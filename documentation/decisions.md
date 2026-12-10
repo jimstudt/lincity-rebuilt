@@ -190,3 +190,9 @@ Let players place multiple power line or park tiles with a single drag on Mac an
 The original pottery help describes the lower kiln as a sign of full production. Alternating the two kilns on a timer made partial production look just as busy. Use the completed month shown in the activity bar to select the kiln. Smoke comes from the lower kiln after 100 productive days and the upper kiln otherwise. A blocked outlet or supply closure takes precedence. Retain production counts across shortages and close each month even during a supply closure. Keep the existing ten-stage pollution clock and the retry delay from D24.
 
 [Map appearance and animation](map-and-interface.md#map-appearance-and-animation) · [A98](acceptance-scenarios.md#map-artwork).
+
+### D29 · Make unpowered farm yields rise with staffing
+
+LinCity 1.12.0 gave a four-job unpowered farm 34 food per day, below the 47 from a one-job farm. Give the four-job case the same 30-food baseline as the one-job case, bringing its harvest to 64. This makes greater staffing increase the unpowered harvest at every crew size.
+
+[Production B5](buildings-and-resources.md#b5--production-and-services) · [A99](acceptance-scenarios.md#construction-and-supply) · Reference `engine.c` function `do_organic_farm`.

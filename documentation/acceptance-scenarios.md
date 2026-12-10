@@ -46,6 +46,7 @@ For isolated checks use a fresh interior site, zero unrelated counters, no compe
 | A24 · B5 | Invoke separate fully staffed farms built at technology 500,000 with ample storage, once powered and once unpowered. | Food delivered is 825 and 137 respectively. Changing current city technology alone leaves the stored bonus at 275. |
 | A25 · B5 | Invoke fire coverage at (40, 40) with 1,800 jobs and 600 goods. Repeat after clearing coverage with one fewer job. | Exact stocks are consumed. Both axes cover 22 through 57. Coordinate 58 is outside. The short trial supplies no coverage and consumes neither input. |
 | A26 · B5, S7 | A non-full tip has 29 waste on its west track. Invoke once. Repeat separately with zero waste on a connected track. | First trial stores 2 and leaves 9. Both interrupt the legacy extraction and landfill streak. |
+| A99 · B5, D29 | Run an unpowered farm with ample food storage and zero, one, four or fourteen jobs available to hire. | The farm delivers 30, 47, 64 or 137 food, respectively. |
 
 ## World and saved games
 
